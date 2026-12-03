@@ -49,7 +49,7 @@
 		}
 		a { color: var(--link); }
 		header { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-start; }
-		header img { width: 96px; height: 96px; object-fit: cover; object-position: center top; flex-shrink: 0; }
+		header img { width: 140px; height: 140px; object-fit: cover; object-position: center top; flex-shrink: 0; }
 		h1 { font-size: 1.6rem; font-weight: normal; margin: 0 0 0.25rem; }
 		h2 { font-size: 1.15rem; margin: 2.5rem 0 0.75rem; }
 		h3 { font-size: 1rem; font-style: italic; font-weight: normal; margin: 1.5rem 0 0.5rem; }
@@ -63,10 +63,13 @@
 		li { margin-bottom: 0.4rem; padding-left: 1.25em; text-indent: -1.25em; }
 		details li { margin-bottom: 0.25rem; }
 		summary { cursor: pointer; font-style: italic; margin: 0.5rem 0; }
+		details.section > summary { font-style: normal; margin-top: 2.5rem; }
+		details.section > summary h2 { display: inline; }
+		details.section li { margin-bottom: 0.3rem; }
 		details ul { margin: 0.25rem 0 1rem 1.25rem; }
 		@media (max-width: 480px) {
 			body { font-size: 16px; padding-top: 1.5rem; }
-			header img { width: 72px; height: 72px; }
+			header img { width: 88px; height: 88px; }
 		}
 	</style>
 </head>
@@ -75,7 +78,7 @@
 		<div>
 			<h1>Thomas Chadefaux</h1>
 			<div class="muted">Professor in Political Science, <a href="https://www.tcd.ie/research/profiles/?profile=chadefat">Trinity College Dublin</a></div>
-			<div class="links"><a href="#" id="email-link">thomas.chadefaux [at] tcd.ie</a> · <a href="cv.pdf">CV</a> · <a href="https://scholar.google.com/citations?user=vlopKRsAAAAJ&amp;hl=en">Google Scholar</a> · <a href="teaching.html">Teaching</a></div>
+			<div class="links"><a href="#" id="email-link">thomas.chadefaux [at] tcd.ie</a> · <a href="cv.pdf">CV</a> · <a href="https://scholar.google.com/citations?user=vlopKRsAAAAJ&amp;hl=en">Google Scholar</a></div>
 		</div>
 		<img src="chadefaux.jpg" alt="Thomas Chadefaux" />
 	</header>
@@ -98,45 +101,72 @@
 		<h2>Publications</h2>
 		<h3>Conflict forecasting and early warning</h3>
 		<ul>
-			<li><a href="https://doi.org/10.1080/03050629.2026.2759298">The Dynamics of Dissent: Patterns in Protest Cycles</a>. <span class="meta"><i>International Interactions</i>, 2026. With H Frank.</span> <a href="https://www.tandfonline.com/doi/pdf/10.1080/03050629.2026.2759298">pdf</a></li>
-			<li><a href="https://www.nature.com/articles/s41598-026-68707-z">Leveraging temporal patterns in forecasting</a>. <span class="meta"><i>Scientific Reports</i>, 2026. With T Schincariol and H Frank.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13811834/">pdf</a></li>
-			<li><a href="https://doi.org/10.1017/psrm.2026.10119">Echoes of Conflict: Quantifying Redundancy in Fatality Time Series</a>. <span class="meta"><i>Political Science Research and Methods</i>, 2026. With T Schincariol.</span> <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/74CE45D34DD299547F7378672B8AE150/S2049847026101198a.pdf/div-class-title-echoes-of-conflict-quantifying-redundancy-in-fatality-time-series-div.pdf">pdf</a></li>
-			<li><a href="https://doi.org/10.1140/epjds/s13688-025-00599-x">Endogenous conflict and the limits of predictive optimization</a>. <span class="meta"><i>EPJ Data Science</i>, 2025. With T Schincariol.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12638363/">pdf</a></li>
-			<li><a href="https://doi.org/10.1177/00223433251330790">Accounting for variability in conflict dynamics: A pattern-based predictive model</a>. <span class="meta"><i>Journal of Peace Research</i>, 2025. With T Schincariol and H Frank.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12598075/pdf/">pdf</a></li>
-			<li><a href="https://doi.org/10.1177/00223433241300862">The 2023/24 VIEWS Prediction challenge: Predicting the number of fatalities in armed conflict, with uncertainty</a>. <span class="meta"><i>Journal of Peace Research</i>, 2025. With H Hegre et al.</span> <a href="https://publikationen.bibliothek.kit.edu/1000184072/164128722">pdf</a></li>
+			<li><a href="https://doi.org/10.1080/03050629.2026.2759298">The Dynamics of Dissent: Patterns in Protest Cycles</a>. <span class="meta"><i>International Interactions</i>, 2026. With H Frank.</span>&nbsp;<a href="https://www.tandfonline.com/doi/pdf/10.1080/03050629.2026.2759298">pdf</a></li>
+			<li><a href="https://www.nature.com/articles/s41598-026-68707-z">Leveraging temporal patterns in forecasting</a>. <span class="meta"><i>Scientific Reports</i>, 2026. With T Schincariol and H Frank.</span>&nbsp;<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13811834/">pdf</a></li>
+			<li><a href="https://doi.org/10.1017/psrm.2026.10119">Echoes of Conflict: Quantifying Redundancy in Fatality Time Series</a>. <span class="meta"><i>Political Science Research and Methods</i>, 2026. With T Schincariol.</span>&nbsp;<a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/74CE45D34DD299547F7378672B8AE150/S2049847026101198a.pdf/div-class-title-echoes-of-conflict-quantifying-redundancy-in-fatality-time-series-div.pdf">pdf</a></li>
+			<li><a href="https://doi.org/10.1140/epjds/s13688-025-00599-x">Endogenous conflict and the limits of predictive optimization</a>. <span class="meta"><i>EPJ Data Science</i>, 2025. With T Schincariol.</span>&nbsp;<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12638363/">pdf</a></li>
+			<li><a href="https://doi.org/10.1177/00223433251330790">Accounting for variability in conflict dynamics: A pattern-based predictive model</a>. <span class="meta"><i>Journal of Peace Research</i>, 2025. With T Schincariol and H Frank.</span>&nbsp;<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12598075/pdf/">pdf</a></li>
+			<li><a href="https://doi.org/10.1177/00223433241300862">The 2023/24 VIEWS Prediction challenge: Predicting the number of fatalities in armed conflict, with uncertainty</a>. <span class="meta"><i>Journal of Peace Research</i>, 2025. With H Hegre et al.</span>&nbsp;<a href="https://publikationen.bibliothek.kit.edu/1000184072/164128722">pdf</a></li>
 			<li><a href="https://viewsforecasting.org/wp-content/uploads/Pace_VIEWSPredictionChallenge2023.pdf">Temporal Patterns in Conflict Prediction: An improved Shape-Based Approach</a>. <span class="meta">Working Paper, 2024. With T Schincariol and H Frank.</span></li>
 			<li><a href="https://doi.org/10.1016/j.jocs.2023.102074">An automated pattern recognition system for conflict</a>. <span class="meta"><i>Journal of Computational Science</i>, 2023.</span></li>
-			<li><a href="https://doi.org/10.1093/isq/sqac056">Public and Private Information in International Crises: Diplomatic Correspondence and Conflict Anticipation</a>. <span class="meta"><i>International Studies Quarterly</i>, 2022. With C Boussalis, A Salvi and S Decadri.</span> <a href="http://hdl.handle.net/2262/101493">pdf</a></li>
-			<li><a href="https://doi.org/10.1080/03050629.2022.2009821">A shape-based approach to conflict forecasting</a>. <span class="meta"><i>International Interactions</i>, 2022.</span> <a href="https://www.tandfonline.com/doi/pdf/10.1080/03050629.2022.2009821">pdf</a></li>
-			<li><a href="https://doi.org/10.1177/0022343316687615">Market anticipations of conflict onsets</a>. <span class="meta"><i>Journal of Peace Research</i>, 2017.</span> <a href="https://doi.org/10.2139/ssrn.2763219">pdf</a></li>
-			<li><a href="https://doi.org/10.3233/DS-170002">Conflict forecasting and its limits</a>. <span class="meta"><i>Data Science</i>, 2017.</span> <a href="https://doi.org/10.2139/ssrn.2920514">pdf</a></li>
-			<li><a href="https://doi.org/10.1177/0022343313507302">Early warning signals for war in the news</a>. <span class="meta"><i>Journal of Peace Research</i>, 2014.</span> <a href="https://doi.org/10.2139/ssrn.2197324">pdf</a> <span class="note">NYT feature; JPR best visualization award.</span></li>
+			<li><a href="https://doi.org/10.1093/isq/sqac056">Public and Private Information in International Crises: Diplomatic Correspondence and Conflict Anticipation</a>. <span class="meta"><i>International Studies Quarterly</i>, 2022. With C Boussalis, A Salvi and S Decadri.</span>&nbsp;<a href="http://hdl.handle.net/2262/101493">pdf</a></li>
+			<li><a href="https://doi.org/10.1080/03050629.2022.2009821">A shape-based approach to conflict forecasting</a>. <span class="meta"><i>International Interactions</i>, 2022.</span>&nbsp;<a href="https://www.tandfonline.com/doi/pdf/10.1080/03050629.2022.2009821">pdf</a></li>
+			<li><a href="https://doi.org/10.1177/0022343316687615">Market anticipations of conflict onsets</a>. <span class="meta"><i>Journal of Peace Research</i>, 2017.</span>&nbsp;<a href="https://doi.org/10.2139/ssrn.2763219">pdf</a></li>
+			<li><a href="https://doi.org/10.3233/DS-170002">Conflict forecasting and its limits</a>. <span class="meta"><i>Data Science</i>, 2017.</span>&nbsp;<a href="https://doi.org/10.2139/ssrn.2920514">pdf</a></li>
+			<li><a href="https://doi.org/10.1177/0022343313507302">Early warning signals for war in the news</a>. <span class="meta"><i>Journal of Peace Research</i>, 2014.</span>&nbsp;<a href="https://doi.org/10.2139/ssrn.2197324">pdf</a> <span class="note">NYT feature; JPR best visualization award.</span></li>
 		</ul>
 
 		<h3>Bargaining, information and war</h3>
 		<ul>
-			<li><a href="https://doi.org/10.1017/S0007123418000261">What the enemy knows: Common knowledge and the rationality of war</a>. <span class="meta"><i>British Journal of Political Science</i>, 2020.</span> <a href="https://doi.org/10.2139/ssrn.2669555">pdf</a></li>
-			<li><a href="https://doi.org/10.1017/S175297191100008X">Bargaining over power: When do shifts in power lead to war?</a> <span class="meta"><i>International Theory</i>, 2011.</span> <a href="http://hdl.handle.net/20.500.11850/41138">pdf</a></li>
+			<li><a href="https://doi.org/10.1017/S0007123418000261">What the enemy knows: Common knowledge and the rationality of war</a>. <span class="meta"><i>British Journal of Political Science</i>, 2020.</span>&nbsp;<a href="https://doi.org/10.2139/ssrn.2669555">pdf</a></li>
+			<li><a href="https://doi.org/10.1017/S175297191100008X">Bargaining over power: When do shifts in power lead to war?</a> <span class="meta"><i>International Theory</i>, 2011.</span>&nbsp;<a href="http://hdl.handle.net/20.500.11850/41138">pdf</a></li>
 		</ul>
 
 		<h3>Political violence, protest and migration</h3>
 		<ul>
-			<li><a href="https://www.nature.com/articles/s41598-025-11812-2">Using machine learning to forecast conflict events for use in forced migration models</a>. <span class="meta"><i>Scientific Reports</i>, 2025. With Y Xue, T Schincariol and D Groen.</span> <a href="https://www.nature.com/articles/s41598-025-11812-2.pdf">pdf</a></li>
-			<li><a href="https://doi.org/10.1002/for.3209">Temporal patterns in migration flows: Evidence from South Sudan</a>. <span class="meta"><i>Journal of Forecasting</i>, 2025. With T Schincariol.</span> <a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/for.3209">pdf</a></li>
-			<li><a href="https://doi.org/10.1017/psrm.2022.2">The effect of terrorist attacks on attitudes and its duration</a>. <span class="meta"><i>Political Science Research and Methods</i>, 2023. With O Turkoglu.</span> <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/79F97080265041F026C407844B983B3D/S2049847022000024a.pdf/div-class-title-the-effect-of-terrorist-attacks-on-attitudes-and-its-duration-div.pdf">pdf</a></li>
-			<li><a href="https://doi.org/10.1080/03050629.2019.1554571">Nowhere to go? Why do some civil wars generate more refugees than others?</a> <span class="meta"><i>International Interactions</i>, 2019. With O Turkoglu.</span> <a href="https://doi.org/10.2139/ssrn.3022732">pdf</a></li>
-			<li><a href="https://doi.org/10.1080/19331681.2017.1308288">Communication power struggles on social media: A case study of the 2011–12 Russian protests</a>. <span class="meta"><i>Journal of Information Technology &amp; Politics</i>, 2017. With V Spaiser et al.</span> <a href="https://www.tandfonline.com/doi/pdf/10.1080/19331681.2017.1308288">pdf</a></li>
+			<li><a href="https://www.nature.com/articles/s41598-025-11812-2">Using machine learning to forecast conflict events for use in forced migration models</a>. <span class="meta"><i>Scientific Reports</i>, 2025. With Y Xue, T Schincariol and D Groen.</span>&nbsp;<a href="https://www.nature.com/articles/s41598-025-11812-2.pdf">pdf</a></li>
+			<li><a href="https://doi.org/10.1002/for.3209">Temporal patterns in migration flows: Evidence from South Sudan</a>. <span class="meta"><i>Journal of Forecasting</i>, 2025. With T Schincariol.</span>&nbsp;<a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/for.3209">pdf</a></li>
+			<li><a href="https://doi.org/10.1017/psrm.2022.2">The effect of terrorist attacks on attitudes and its duration</a>. <span class="meta"><i>Political Science Research and Methods</i>, 2023. With O Turkoglu.</span>&nbsp;<a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/79F97080265041F026C407844B983B3D/S2049847022000024a.pdf/div-class-title-the-effect-of-terrorist-attacks-on-attitudes-and-its-duration-div.pdf">pdf</a></li>
+			<li><a href="https://doi.org/10.1080/03050629.2019.1554571">Nowhere to go? Why do some civil wars generate more refugees than others?</a> <span class="meta"><i>International Interactions</i>, 2019. With O Turkoglu.</span>&nbsp;<a href="https://doi.org/10.2139/ssrn.3022732">pdf</a></li>
+			<li><a href="https://doi.org/10.1080/19331681.2017.1308288">Communication power struggles on social media: A case study of the 2011–12 Russian protests</a>. <span class="meta"><i>Journal of Information Technology &amp; Politics</i>, 2017. With V Spaiser et al.</span>&nbsp;<a href="https://www.tandfonline.com/doi/pdf/10.1080/19331681.2017.1308288">pdf</a></li>
 		</ul>
 
 		<h3>Methods and complex systems</h3>
 		<ul>
-			<li><a href="https://doi.org/10.24251/hicss.2026.192">Structured Pixels: Satellite Imagery as the Cause in Causal Effect Estimation</a>. <span class="meta"><i>HICSS</i>, 2026. With C Lu.</span> <a href="https://hdl.handle.net/10125/111587">pdf</a></li>
-			<li><a href="https://doi.org/10.1017/pan.2024.14">Dynamic Synthetic Controls: Accounting for Varying Speeds in Comparative Case Studies</a>. <span class="meta"><i>Political Analysis</i>, 2025. With J Cao.</span> <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4ADE012CC7688FC793D5F00C4AC94AD8/S1047198724000147a.pdf/div-class-title-dynamic-synthetic-controls-accounting-for-varying-speeds-in-comparative-case-studies-div.pdf">pdf</a></li>
-			<li><a href="https://doi.org/10.1007/s10955-014-1024-9">Saving human lives: What complexity science and information systems can contribute</a>. <span class="meta"><i>Journal of Statistical Physics</i>, 2015. With D Helbing et al.</span> <a href="https://link.springer.com/content/pdf/10.1007/s10955-014-1024-9.pdf">pdf</a></li>
-			<li><a href="https://doi.org/10.1371/journal.pone.0030902">The rationality of prejudices</a>. <span class="meta"><i>PLoS ONE</i>, 2012. With D Helbing.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3281029/">pdf</a></li>
-			<li><a href="https://doi.org/10.1371/journal.pone.0013471">How wealth accumulation can promote cooperation</a>. <span class="meta"><i>PLoS ONE</i>, 2010. With D Helbing.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2965078/">pdf</a></li>
+			<li><a href="https://doi.org/10.24251/hicss.2026.192">Structured Pixels: Satellite Imagery as the Cause in Causal Effect Estimation</a>. <span class="meta"><i>HICSS</i>, 2026. With C Lu.</span>&nbsp;<a href="https://hdl.handle.net/10125/111587">pdf</a></li>
+			<li><a href="https://doi.org/10.1017/pan.2024.14">Dynamic Synthetic Controls: Accounting for Varying Speeds in Comparative Case Studies</a>. <span class="meta"><i>Political Analysis</i>, 2025. With J Cao.</span>&nbsp;<a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4ADE012CC7688FC793D5F00C4AC94AD8/S1047198724000147a.pdf/div-class-title-dynamic-synthetic-controls-accounting-for-varying-speeds-in-comparative-case-studies-div.pdf">pdf</a></li>
+			<li><a href="https://doi.org/10.1007/s10955-014-1024-9">Saving human lives: What complexity science and information systems can contribute</a>. <span class="meta"><i>Journal of Statistical Physics</i>, 2015. With D Helbing et al.</span>&nbsp;<a href="https://link.springer.com/content/pdf/10.1007/s10955-014-1024-9.pdf">pdf</a></li>
+			<li><a href="https://doi.org/10.1371/journal.pone.0030902">The rationality of prejudices</a>. <span class="meta"><i>PLoS ONE</i>, 2012. With D Helbing.</span>&nbsp;<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3281029/">pdf</a></li>
+			<li><a href="https://doi.org/10.1371/journal.pone.0013471">How wealth accumulation can promote cooperation</a>. <span class="meta"><i>PLoS ONE</i>, 2010. With D Helbing.</span>&nbsp;<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2965078/">pdf</a></li>
 		</ul>
 	</section>
+
+	<details id="teaching" class="section">
+		<summary><h2>Teaching</h2></summary>
+		<h3>Trinity College Dublin</h3>
+		<ul>
+				<li>Social Forecasting <span class="meta">(POP77014, PG Diploma seminar)</span></li>
+				<li>International Conflict <span class="meta">(PO8051, M.Sc. seminar)</span></li>
+				<li>Research Methods for Political Science A <span class="meta">(POU33011, Undergraduate Lecture)</span></li>
+				<li>Capstone: Forecasting Conflict <span class="meta">(POU4400, Undergraduate Seminar)</span></li>
+				<li>Quantitative Methods I <span class="meta">(PO7001, PhD Seminar)</span></li>
+				<li><a href="https://www.dropbox.com/sh/rd0mfeqghnh8yya/AAAShmBIYGjOTxRGjGZesvgha?dl=0">Quantitative Methods II</a> <span class="meta">(PO7005, PhD Seminar)</span></li>
+				<li>Contemporary International Relations <span class="meta">(PO4700, Undergraduate Lecture)</span></li>
+				<li>Contemporary Global Politics <span class="meta">(PO6000, Consortium for Advanced Studies Abroad (CASA))</span></li>
+				<li>International Negotiations <span class="meta">(PO8030, M.Sc. Seminar)</span></li>
+		</ul>
+		<h3>ETH Zurich</h3>
+		<ul>
+				<li>Modeling Social Processes <span class="meta">(860-0022-00L, Undergraduate Lecture)</span></li>
+		</ul>
+		<h3>University of Rochester</h3>
+		<ul>
+				<li>Domestic Politics and International Relations <span class="meta">(IR 224, Undergraduate Lecture)</span></li>
+				<li>Peace and War <span class="meta">(IR 227, Undergraduate Lecture)</span></li>
+				<li>Preventive Wars <span class="meta">(IR 222, Undergraduate Lecture)</span></li>
+				<li>International Negotiations <span class="meta">(IR 225, Undergraduate Lecture)</span></li>
+		</ul>
+	</details>
 
 	<script>
 		(function () {
