@@ -30,566 +30,146 @@
 	}
 	</script>
 
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
-
 	<style>
 		:root {
-			--text: #1f1f1f;
-			--muted: #6b6b6b;
-			--faint: #a3a3a3;
-			--rule: #e7e5e4;
-			--accent: #1e3a8a;
-			--bg: #ffffff;
-			--serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-			--sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+			--text: #111;
+			--muted: #555;
+			--link: #1a0dab;
+			--bg: #fff;
 		}
-
-		* { margin: 0; padding: 0; box-sizing: border-box; }
-
-		html { scroll-behavior: smooth; }
-
 		body {
-			font-family: var(--sans);
-			font-size: 1rem;
-			line-height: 1.6;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: 17px;
+			line-height: 1.55;
 			color: var(--text);
 			background: var(--bg);
-			-webkit-font-smoothing: antialiased;
-			-moz-osx-font-smoothing: grayscale;
-		}
-
-		.container {
-			display: flex;
-			flex-direction: column;
-			max-width: 1100px;
+			max-width: 40rem;
 			margin: 0 auto;
-			padding: 1.5rem 1rem 4rem;
+			padding: 3rem 1.25rem 5rem;
 		}
-
-		/* Navigation */
-		nav {
-			margin-bottom: 2rem;
-			padding-bottom: 1rem;
-			border-bottom: 1px solid var(--rule);
+		a { color: var(--link); }
+		header { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-start; }
+		header img { width: 96px; height: 96px; object-fit: cover; object-position: center top; flex-shrink: 0; }
+		h1 { font-size: 1.6rem; font-weight: normal; margin: 0 0 0.25rem; }
+		h2 { font-size: 1.15rem; margin: 2.5rem 0 0.75rem; }
+		h3 { font-size: 1rem; font-style: italic; font-weight: normal; margin: 1.5rem 0 0.5rem; }
+		p { margin: 0 0 1rem; }
+		.links { margin-top: 0.4rem; }
+		.links a { margin-right: 0.75rem; }
+		.muted, .meta, .note { color: var(--muted); }
+		.meta, .note { font-size: 0.9em; }
+		.note { font-style: italic; }
+		ul { list-style: none; padding: 0; margin: 0; }
+		li { margin-bottom: 0.75rem; }
+		details li { margin-bottom: 0.25rem; }
+		summary { cursor: pointer; font-style: italic; margin: 0.5rem 0; }
+		details ul { margin: 0.25rem 0 1rem 1.25rem; }
+		@media (max-width: 480px) {
+			body { font-size: 16px; padding-top: 1.5rem; }
+			header img { width: 72px; height: 72px; }
 		}
-
-		nav menu {
-			list-style: none;
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.5rem 1.25rem;
-			font-size: 0.95rem;
-		}
-
-		nav a {
-			color: var(--faint);
-			text-decoration: none;
-			transition: color 0.2s;
-		}
-
-		nav a:hover,
-		nav a[data-active="true"] {
-			color: var(--accent);
-		}
-
-		main { width: 100%; min-width: 0; }
-
-		/* Typography */
-		h1, h2, .subhead {
-			font-family: var(--serif);
-			color: var(--text);
-		}
-
-		h1 {
-			font-size: 2.25rem;
-			font-weight: 600;
-			line-height: 1.15;
-		}
-
-		h2 {
-			font-size: 1.6rem;
-			font-weight: 600;
-			margin-bottom: 1.25rem;
-		}
-
-		.subhead {
-			display: block;
-			font-size: 0.8rem;
-			font-family: var(--sans);
-			font-weight: 600;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
-			color: var(--accent);
-			margin: 2rem 0 1rem;
-		}
-
-		p { margin-bottom: 1rem; }
-
-		a {
-			color: var(--accent);
-			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: 2px;
-		}
-
-		a:hover { color: var(--text); }
-
-		section { scroll-margin-top: 1.5rem; }
-
-		section + section {
-			margin-top: 3rem;
-			padding-top: 2.5rem;
-			border-top: 1px solid var(--rule);
-		}
-
-		/* Header */
-		.intro {
-			display: flex;
-			gap: 1.25rem;
-			align-items: center;
-			margin-bottom: 1.75rem;
-		}
-
-		.intro img {
-			width: 96px;
-			height: 96px;
-			border-radius: 4px;
-			object-fit: cover;
-			object-position: center top;
-			flex-shrink: 0;
-		}
-
-		.role {
-			color: var(--muted);
-			margin-top: 0.35rem;
-			font-size: 0.95rem;
-		}
-
-		.profile-links {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.25rem 1rem;
-			margin-top: 0.6rem;
-			font-size: 0.9rem;
-		}
-
-		/* Entries (publications, projects, courses) */
-		.publication-item {
-			margin-bottom: 1.25rem;
-			padding-left: 1.25rem;
-		}
-
-		.publication-title {
-			font-weight: 500;
-			line-height: 1.45;
-		}
-
-		.publication-title a {
-			color: var(--text);
-			text-decoration: none;
-		}
-
-		.publication-title a:hover {
-			color: var(--accent);
-			text-decoration: underline;
-		}
-
-		.publication-meta {
-			color: var(--muted);
-			font-size: 0.85rem;
-			margin-top: 0.15rem;
-		}
-
-		.publication-meta strong { color: var(--text); font-weight: 600; }
-
-		.publication-meta a { color: var(--muted); }
-		.publication-meta a:hover { color: var(--accent); }
-
-		.publication-note {
-			color: var(--muted);
-			font-size: 0.85rem;
-			font-style: italic;
-		}
-
-		.publication-item p {
-			margin-top: 0.5rem;
-			margin-bottom: 0;
-		}
-
-		#about p { padding-left: 1.25rem; }
-
-		.selected {
-			background: #f7f7f5;
-			border-radius: 6px;
-			padding: 1.25rem 1.25rem 0.25rem 0;
-			margin-top: 0.5rem;
-		}
-
-		.selected .subhead { margin-top: 0; padding-left: 1.25rem; }
-
-		/* Collapsible teaching */
-		details { margin-bottom: 0.5rem; }
-
-		summary {
-			cursor: pointer;
-			list-style: none;
-			display: flex;
-			align-items: baseline;
-			gap: 0.75rem;
-			padding: 0.25rem 0;
-		}
-
-		summary::-webkit-details-marker { display: none; }
-
-		summary .subhead { margin: 0.75rem 0; }
-
-		summary .subhead::before {
-			content: "▸";
-			display: inline-block;
-			width: 1rem;
-			transition: transform 0.2s;
-		}
-
-		details[open] > summary .subhead::before { transform: rotate(90deg); }
-
-		summary .count { color: var(--faint); font-size: 0.8rem; }
-
-		details > .publication-item:last-child { margin-bottom: 1.5rem; }
-
-		/* Tablet and up */
-		@media (min-width: 640px) {
-			.container { padding: 3rem 2rem 5rem; }
-			.intro img { width: 128px; height: 128px; }
-			h1 { font-size: 2.6rem; }
-		}
-
-		/* Desktop: sticky side menu */
-		@media (min-width: 900px) {
-			.container {
-				flex-direction: row;
-				padding: 5rem 3rem 6rem;
-			}
-
-			nav {
-				flex-shrink: 0;
-				width: 9rem;
-				margin: 0 3rem 0 0;
-				padding: 0;
-				border: none;
-			}
-
-			nav menu {
-				position: sticky;
-				top: 5rem;
-				flex-direction: column;
-				gap: 0.35rem;
-				text-align: right;
-			}
-
-			main {
-				max-width: 44rem;
-				padding-left: 3rem;
-				border-left: 1px solid var(--rule);
-			}
-		}
-		:root { --serif: var(--sans); --accent: #171717; }
-		a { color: #262626; }
-		.subhead { font-size: 1.05rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #525252; }
-		h1, h2 { font-weight: 500; }
-		nav a { font-style: italic; }
 	</style>
 </head>
 <body>
-	<div class="container">
-		<nav>
-			<menu>
-				<li><a href="#about" data-active="true">about</a></li>
-				<li><a href="#projects" data-active="false">projects</a></li>
-				<li><a href="#publications" data-active="false">publications</a></li>
-				<li><a href="#teaching" data-active="false">teaching</a></li>
-				<li><a href="cv.pdf" data-active="false" target="_blank">cv</a></li>
-			</menu>
-		</nav>
+	<header>
+		<div>
+			<h1>Thomas Chadefaux</h1>
+			<div class="muted">Professor in Political Science, Trinity College Dublin</div>
+			<div class="links">
+				<a href="#" id="email-link">Email</a>
+				<a href="cv.pdf">CV</a>
+				<a href="teaching.html">Teaching</a>
+				<a href="https://scholar.google.com/citations?user=vlopKRsAAAAJ&amp;hl=en">Google Scholar</a>
+				<a href="https://orcid.org/0000-0002-8456-8124">ORCID</a>
+				<a href="https://www.tcd.ie/research/profiles/?profile=chadefat">Trinity profile</a>
+				<a href="https://github.com/chadefa1">GitHub</a>
+			</div>
+		</div>
+		<img src="chadefaux.jpg" alt="Thomas Chadefaux" />
+	</header>
 
-		<main>
-			<section id="about">
-				<div class="intro">
-					<img src="chadefaux.jpg" alt="Thomas Chadefaux" />
-					<div>
-						<h1>Thomas Chadefaux</h1>
-						<div class="role">Professor in Political Science, Trinity College Dublin</div>
-						<div class="profile-links">
-							<a href="#" id="email-link">Email</a>
-							<a href="cv.pdf" target="_blank">CV</a>
-							<a href="https://scholar.google.com/citations?user=vlopKRsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-							<a href="https://orcid.org/0000-0002-8456-8124" target="_blank" rel="noopener">ORCID</a>
-							<a href="https://www.tcd.ie/research/profiles/?profile=chadefat" target="_blank" rel="noopener">Trinity profile</a>
-							<a href="https://github.com/chadefa1" target="_blank" rel="noopener">GitHub</a>
-						</div>
-					</div>
-				</div>
+	<section id="about" style="margin-top: 2rem;">
+		<p>I am a Professor in Political Science at Trinity College Dublin. My research focuses on the causes of interstate conflict and on their prediction.</p>
+		<p>I rely on large amounts of fine-grained spatial and temporal data (e.g., newspapers, satellite images, financial markets) to reveal early warning signals for war. My work combines methodological innovation with novel data sources to understand patterns of conflict emergence and escalation.</p>
+	</section>
 
-								<p>I am a Professor in Political Science at Trinity College Dublin. My research focuses on the causes of interstate conflict and on their prediction.</p>
-				<p>I rely on large amounts of fine-grained spatial and temporal data (e.g., newspapers, satellite images, financial markets) to reveal early warning signals for war. My work combines methodological innovation with novel data sources to understand patterns of conflict emergence and escalation.</p>
+	<section id="projects">
+		<h2>Projects</h2>
+		<ul>
+			<li><a href="https://forecastlab.org">Forecast Lab</a>. Monthly conflict-risk forecasts for 180+ countries and 259,000 sub-national areas. Director.</li>
+			<li><a href="https://cordis.europa.eu/project/id/101002240">PaCE</a>: Patterns of Conflict Escalation. ERC Consolidator Grant, 2022–2026. PI.</li>
+			<li>AICAP: Artificial Intelligence for Conflict Analysis and Prediction. Proof of concept. PI.</li>
+		</ul>
+	</section>
 
-			</section>
+	<section id="publications">
+		<h2>Publications</h2>
+		<h3>Conflict forecasting and early warning</h3>
+		<ul>
+			<li><a href="https://doi.org/10.1080/03050629.2026.2759298">The Dynamics of Dissent: Patterns in Protest Cycles</a><br>
+			<span class="meta">H Frank, T Chadefaux. <i>International Interactions</i>, 2026. <a href="https://www.tandfonline.com/doi/pdf/10.1080/03050629.2026.2759298">pdf</a></span></li>
+			<li><a href="https://www.nature.com/articles/s41598-026-68707-z">Leveraging temporal patterns in forecasting</a><br>
+			<span class="meta">T Schincariol, H Frank, T Chadefaux. <i>Scientific Reports</i>, 2026. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13811834/">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1017/psrm.2026.10119">Echoes of Conflict: Quantifying Redundancy in Fatality Time Series</a><br>
+			<span class="meta">T Schincariol, T Chadefaux. <i>Political Science Research and Methods</i>, 2026. <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/74CE45D34DD299547F7378672B8AE150/S2049847026101198a.pdf/div-class-title-echoes-of-conflict-quantifying-redundancy-in-fatality-time-series-div.pdf">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1140/epjds/s13688-025-00599-x">Endogenous conflict and the limits of predictive optimization</a><br>
+			<span class="meta">T Chadefaux, T Schincariol. <i>EPJ Data Science</i>, 2025. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12638363/">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1177/00223433251330790">Accounting for variability in conflict dynamics: A pattern-based predictive model</a><br>
+			<span class="meta">T Schincariol, H Frank, T Chadefaux. <i>Journal of Peace Research</i>, 2025. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12598075/pdf/">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1177/00223433241300862">The 2023/24 VIEWS Prediction challenge: Predicting the number of fatalities in armed conflict, with uncertainty</a><br>
+			<span class="meta">H Hegre, P Vesco, M Colaresi, et al. (incl. T Schincariol, H Frank, T Chadefaux). <i>Journal of Peace Research</i>, 2025. <a href="https://publikationen.bibliothek.kit.edu/1000184072/164128722">pdf</a></span></li>
+			<li><a href="https://viewsforecasting.org/wp-content/uploads/Pace_VIEWSPredictionChallenge2023.pdf">Temporal Patterns in Conflict Prediction: An improved Shape-Based Approach</a><br>
+			<span class="meta">T Schincariol, H Frank, T Chadefaux. Working Paper, 2024.</span></li>
+			<li><a href="https://doi.org/10.1016/j.jocs.2023.102074">An automated pattern recognition system for conflict</a><br>
+			<span class="meta">T Chadefaux. <i>Journal of Computational Science</i>, 2023.</span></li>
+			<li><a href="https://doi.org/10.1093/isq/sqac056">Public and Private Information in International Crises: Diplomatic Correspondence and Conflict Anticipation</a><br>
+			<span class="meta">C Boussalis, T Chadefaux, A Salvi, S Decadri. <i>International Studies Quarterly</i>, 2022. <a href="http://hdl.handle.net/2262/101493">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1080/03050629.2022.2009821">A shape-based approach to conflict forecasting</a><br>
+			<span class="meta">T Chadefaux. <i>International Interactions</i>, 2022. <a href="https://www.tandfonline.com/doi/pdf/10.1080/03050629.2022.2009821">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1177/0022343316687615">Market anticipations of conflict onsets</a><br>
+			<span class="meta">T Chadefaux. <i>Journal of Peace Research</i>, 2017. <a href="https://doi.org/10.2139/ssrn.2763219">pdf</a></span></li>
+			<li><a href="https://doi.org/10.3233/DS-170002">Conflict forecasting and its limits</a><br>
+			<span class="meta">T Chadefaux. <i>Data Science</i>, 2017. <a href="https://doi.org/10.2139/ssrn.2920514">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1177/0022343313507302">Early warning signals for war in the news</a><br>
+			<span class="meta">T Chadefaux. <i>Journal of Peace Research</i>, 2014. <a href="https://doi.org/10.2139/ssrn.2197324">pdf</a></span><br><span class="note">Featured in The New York Times. Best visualization award, Journal of Peace Research; best paper award, Internet, Politics, Policy conference 2012.</span></li>
+		</ul>
 
-			<section id="projects">
-				<h2>Projects</h2>
-					<div id="forecastlab" class="publication-item">
-						<div class="publication-title"><a href="https://forecastlab.org" target="_blank" rel="noopener">Forecast Lab</a></div>
-						<div class="publication-meta">Director</div>
-						<p style="margin-top: 0.5rem;">The Forecast Lab focuses on geopolitical risk forecasting and conflict prediction, combining transparent methods, rich data, and clear communication to support early warning and decision-making. It publishes monthly conflict risk forecasts for over 180 countries and 259,000 sub-national areas, six months ahead, using machine learning and pattern recognition to predict fatalities at national and sub-national levels. All forecasts, datasets, and methodology are publicly available at <a href="https://forecastlab.org" target="_blank" rel="noopener">forecastlab.org</a>.</p>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">PaCE: Patterns of Conflict Escalation</div>
-						<div class="publication-meta">European Research Council Consolidator Grant (101002240) · 2022–2026 · PI</div>
-						<p style="margin-top: 0.5rem;">PaCE asks whether conflicts follow recurring temporal patterns, and whether those patterns can be used to anticipate escalation. The project develops shape-based and pattern-recognition methods for forecasting fatalities, protest and migration, and powers the monthly forecasts published by the <a href="#forecastlab">Forecast Lab</a>.</p>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">AICAP: Artificial Intelligence for Conflict Analysis and Prediction</div>
-						<div class="publication-meta">Proof of concept · PI</div>
-						<p style="margin-top: 0.5rem;">AICAP turns PaCE's forecasting research into practical decision-support tools: an interpretable conflict-prediction prototype, a dashboard and API, and validation with the organisations that would use them.</p>
-					</div>
-			</section>
+		<h3>Bargaining, information and war</h3>
+		<ul>
+			<li><a href="https://doi.org/10.1017/S0007123418000261">What the enemy knows: Common knowledge and the rationality of war</a><br>
+			<span class="meta">T Chadefaux. <i>British Journal of Political Science</i>, 2020. <a href="https://doi.org/10.2139/ssrn.2669555">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1017/S175297191100008X">Bargaining over power: When do shifts in power lead to war?</a><br>
+			<span class="meta">T Chadefaux. <i>International Theory</i>, 2011. <a href="http://hdl.handle.net/20.500.11850/41138">pdf</a></span></li>
+		</ul>
 
-			<section id="publications">
-				<h2>Publications</h2>
+		<h3>Political violence, protest and migration</h3>
+		<ul>
+			<li><a href="https://www.nature.com/articles/s41598-025-11812-2">Using machine learning to forecast conflict events for use in forced migration models</a><br>
+			<span class="meta">Y Xue, T Schincariol, T Chadefaux, D Groen. <i>Scientific Reports</i>, 2025. <a href="https://www.nature.com/articles/s41598-025-11812-2.pdf">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1002/for.3209">Temporal patterns in migration flows: Evidence from South Sudan</a><br>
+			<span class="meta">T Schincariol, T Chadefaux. <i>Journal of Forecasting</i>, 2025. <a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/for.3209">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1017/psrm.2022.2">The effect of terrorist attacks on attitudes and its duration</a><br>
+			<span class="meta">O Turkoglu, T Chadefaux. <i>Political Science Research and Methods</i>, 2023. <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/79F97080265041F026C407844B983B3D/S2049847022000024a.pdf/div-class-title-the-effect-of-terrorist-attacks-on-attitudes-and-its-duration-div.pdf">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1080/03050629.2019.1554571">Nowhere to go? Why do some civil wars generate more refugees than others?</a><br>
+			<span class="meta">O Turkoglu, T Chadefaux. <i>International Interactions</i>, 2019. <a href="https://doi.org/10.2139/ssrn.3022732">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1080/19331681.2017.1308288">Communication power struggles on social media: A case study of the 2011–12 Russian protests</a><br>
+			<span class="meta">V Spaiser, T Chadefaux, K Donnay, F Russmann, D Helbing. <i>Journal of Information Technology &amp; Politics</i>, 2017. <a href="https://www.tandfonline.com/doi/pdf/10.1080/19331681.2017.1308288">pdf</a></span></li>
+		</ul>
 
-					<h3 class="subhead">Conflict forecasting and early warning</h3>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1080/03050629.2026.2759298" target="_blank" rel="noopener">The Dynamics of Dissent: Patterns in Protest Cycles</a>
-						</div>
-						<div class="publication-meta">2026 · International Interactions · H Frank, <strong>T Chadefaux</strong> · <a href="https://www.tandfonline.com/doi/pdf/10.1080/03050629.2026.2759298" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://www.nature.com/articles/s41598-026-68707-z" target="_blank" rel="noopener">Leveraging temporal patterns in forecasting</a>
-						</div>
-						<div class="publication-meta">2026 · Scientific Reports · T Schincariol, H Frank, <strong>T Chadefaux</strong> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13811834/" target="_blank" rel="noopener">Free full text</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1017/psrm.2026.10119" target="_blank" rel="noopener">Echoes of Conflict: Quantifying Redundancy in Fatality Time Series</a>
-						</div>
-						<div class="publication-meta">2026 · Political Science Research and Methods · T Schincariol, <strong>T Chadefaux</strong> · <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/74CE45D34DD299547F7378672B8AE150/S2049847026101198a.pdf/div-class-title-echoes-of-conflict-quantifying-redundancy-in-fatality-time-series-div.pdf" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1140/epjds/s13688-025-00599-x" target="_blank" rel="noopener">Endogenous conflict and the limits of predictive optimization</a>
-						</div>
-						<div class="publication-meta">2025 · EPJ Data Science, Vol. 14(1), 82 · <strong>T Chadefaux</strong>, T Schincariol · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12638363/" target="_blank" rel="noopener">Free full text</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1177/00223433251330790" target="_blank" rel="noopener">Accounting for variability in conflict dynamics: A pattern-based predictive model</a>
-						</div>
-						<div class="publication-meta">2025 · Journal of Peace Research, Vol. 62(6), pp. 2052–2069 · T Schincariol, H Frank, <strong>T Chadefaux</strong> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12598075/pdf/" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1177/00223433241300862" target="_blank" rel="noopener">The 2023/24 VIEWS Prediction challenge: Predicting the number of fatalities in armed conflict, with uncertainty</a>
-						</div>
-						<div class="publication-meta">2025 · Journal of Peace Research, Vol. 62(6), pp. 2070–2087 · H Hegre, P Vesco, M Colaresi, et al. (incl. T Schincariol, H Frank, <strong>T Chadefaux</strong>) · <a href="https://publikationen.bibliothek.kit.edu/1000184072/164128722" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://viewsforecasting.org/wp-content/uploads/Pace_VIEWSPredictionChallenge2023.pdf" target="_blank" rel="noopener">Temporal Patterns in Conflict Prediction: An improved Shape-Based Approach</a>
-						</div>
-						<div class="publication-meta">2024 · Working Paper · T Schincariol, H Frank, <strong>T Chadefaux</strong></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1016/j.jocs.2023.102074" target="_blank" rel="noopener">An automated pattern recognition system for conflict</a>
-						</div>
-						<div class="publication-meta">2023 · Journal of Computational Science, Vol. 72 · <strong>T Chadefaux</strong></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1093/isq/sqac056" target="_blank" rel="noopener">Public and Private Information in International Crises: Diplomatic Correspondence and Conflict Anticipation</a>
-						</div>
-						<div class="publication-meta">2022 · International Studies Quarterly, Vol. 66(4) · C Boussalis, <strong>T Chadefaux</strong>, A Salvi, S Decadri · <a href="http://hdl.handle.net/2262/101493" target="_blank" rel="noopener">Accepted version</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1080/03050629.2022.2009821" target="_blank" rel="noopener">A shape-based approach to conflict forecasting</a>
-						</div>
-						<div class="publication-meta">2022 · International Interactions, Vol. 48(4) · <strong>T Chadefaux</strong> · <a href="https://www.tandfonline.com/doi/pdf/10.1080/03050629.2022.2009821" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1177/0022343316687615" target="_blank" rel="noopener">Market anticipations of conflict onsets</a>
-						</div>
-						<div class="publication-meta">2017 · Journal of Peace Research, Vol. 54(2), pp. 313–327 · <strong>T Chadefaux</strong> · <a href="https://doi.org/10.2139/ssrn.2763219" target="_blank" rel="noopener">Preprint</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.3233/DS-170002" target="_blank" rel="noopener">Conflict forecasting and its limits</a>
-						</div>
-						<div class="publication-meta">2017 · Data Science, Vol. 1(1–2), pp. 7–17 · <strong>T Chadefaux</strong> · <a href="https://doi.org/10.2139/ssrn.2920514" target="_blank" rel="noopener">Preprint</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1177/0022343313507302" target="_blank" rel="noopener">Early warning signals for war in the news</a>
-						</div>
-						<div class="publication-meta">2014 · Journal of Peace Research, Vol. 51(1), pp. 5–18 · <strong>T Chadefaux</strong> · <a href="https://doi.org/10.2139/ssrn.2197324" target="_blank" rel="noopener">Preprint</a></div>
-						<div class="publication-note">Featured in The New York Times · Best visualization award 2014, Journal of Peace Research · Best paper award, Internet, Politics, Policy Conference, Oxford, 2012</div>
-					</div>
-
-					<h3 class="subhead">Bargaining, information and war</h3>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1017/S0007123418000261" target="_blank" rel="noopener">What the enemy knows: Common knowledge and the rationality of war</a>
-						</div>
-						<div class="publication-meta">2020 · British Journal of Political Science, Vol. 50(4), pp. 1593–1607 · <strong>T Chadefaux</strong> · <a href="https://doi.org/10.2139/ssrn.2669555" target="_blank" rel="noopener">Preprint</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1017/S175297191100008X" target="_blank" rel="noopener">Bargaining over power: When do shifts in power lead to war?</a>
-						</div>
-						<div class="publication-meta">2011 · International Theory, Vol. 3(2), pp. 228–253 · <strong>T Chadefaux</strong> · <a href="http://hdl.handle.net/20.500.11850/41138" target="_blank" rel="noopener">Free full text</a></div>
-					</div>
-
-					<h3 class="subhead">Political violence, protest and migration</h3>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://www.nature.com/articles/s41598-025-11812-2" target="_blank" rel="noopener">Using machine learning to forecast conflict events for use in forced migration models</a>
-						</div>
-						<div class="publication-meta">2025 · Scientific Reports, Vol. 15(1), 28202 · Y Xue, T Schincariol, <strong>T Chadefaux</strong>, D Groen · <a href="https://www.nature.com/articles/s41598-025-11812-2.pdf" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1002/for.3209" target="_blank" rel="noopener">Temporal patterns in migration flows: Evidence from South Sudan</a>
-						</div>
-						<div class="publication-meta">2025 · Journal of Forecasting, Vol. 44(2), pp. 575–588 · T Schincariol, <strong>T Chadefaux</strong> · <a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/for.3209" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1017/psrm.2022.2" target="_blank" rel="noopener">The effect of terrorist attacks on attitudes and its duration</a>
-						</div>
-						<div class="publication-meta">2023 · Political Science Research and Methods, Vol. 11(4), pp. 893–902 · O Turkoglu, <strong>T Chadefaux</strong> · <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/79F97080265041F026C407844B983B3D/S2049847022000024a.pdf/div-class-title-the-effect-of-terrorist-attacks-on-attitudes-and-its-duration-div.pdf" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1080/03050629.2019.1554571" target="_blank" rel="noopener">Nowhere to go? Why do some civil wars generate more refugees than others?</a>
-						</div>
-						<div class="publication-meta">2019 · International Interactions, Vol. 45(2), pp. 401–420 · O Turkoglu, <strong>T Chadefaux</strong> · <a href="https://doi.org/10.2139/ssrn.3022732" target="_blank" rel="noopener">Preprint</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1080/19331681.2017.1308288" target="_blank" rel="noopener">Communication power struggles on social media: A case study of the 2011–12 Russian protests</a>
-						</div>
-						<div class="publication-meta">2017 · Journal of Information Technology &amp; Politics, Vol. 14(2), pp. 132–153 · V Spaiser, <strong>T Chadefaux</strong>, K Donnay, F Russmann, D Helbing · <a href="https://www.tandfonline.com/doi/pdf/10.1080/19331681.2017.1308288" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-
-					<h3 class="subhead">Methods and complex systems</h3>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.24251/hicss.2026.192" target="_blank" rel="noopener">Structured Pixels: Satellite Imagery as the Cause in Causal Effect Estimation</a>
-						</div>
-						<div class="publication-meta">2026 · Proceedings of the 59th Hawaii International Conference on System Sciences (HICSS) · C Lu, <strong>T Chadefaux</strong> · <a href="https://hdl.handle.net/10125/111587" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1017/pan.2024.14" target="_blank" rel="noopener">Dynamic Synthetic Controls: Accounting for Varying Speeds in Comparative Case Studies</a>
-						</div>
-						<div class="publication-meta">2025 · Political Analysis, Vol. 33(1), pp. 18–31 · J Cao, <strong>T Chadefaux</strong> · <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4ADE012CC7688FC793D5F00C4AC94AD8/S1047198724000147a.pdf/div-class-title-dynamic-synthetic-controls-accounting-for-varying-speeds-in-comparative-case-studies-div.pdf" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1007/s10955-014-1024-9" target="_blank" rel="noopener">Saving human lives: What complexity science and information systems can contribute</a>
-						</div>
-						<div class="publication-meta">2015 · Journal of Statistical Physics, Vol. 158(3), pp. 735–781 · D Helbing, D Brockmann, <strong>T Chadefaux</strong>, K Donnay, U Blanke, O Woolley-Meza, M Moussaid, A Johansson, J Krause, S Schutte, M Perc · <a href="https://link.springer.com/content/pdf/10.1007/s10955-014-1024-9.pdf" target="_blank" rel="noopener">PDF</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1371/journal.pone.0030902" target="_blank" rel="noopener">The rationality of prejudices</a>
-						</div>
-						<div class="publication-meta">2012 · PLoS ONE, Vol. 7(2), e30902 · <strong>T Chadefaux</strong>, D Helbing · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3281029/" target="_blank" rel="noopener">Free full text</a></div>
-					</div>
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://doi.org/10.1371/journal.pone.0013471" target="_blank" rel="noopener">How wealth accumulation can promote cooperation</a>
-						</div>
-						<div class="publication-meta">2010 · PLoS ONE, Vol. 5(10), e13471 · <strong>T Chadefaux</strong>, D Helbing · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2965078/" target="_blank" rel="noopener">Free full text</a></div>
-					</div>
-			</section>
-
-			<section id="teaching">
-				<h2>Teaching</h2>
-					<details open>
-						<summary><span class="subhead">Trinity College Dublin</span> <span class="count">9 courses</span></summary>
-						<div class="publication-item">
-							<div class="publication-title">Social Forecasting</div>
-							<div class="publication-meta">POP77014 · PG Diploma seminar</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">International Conflict</div>
-							<div class="publication-meta">PO8051 · M.Sc. seminar</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">Research Methods for Political Science A</div>
-							<div class="publication-meta">POU33011 · Undergraduate Lecture</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">Capstone: Forecasting Conflict</div>
-							<div class="publication-meta">POU4400 · Undergraduate Seminar</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">Quantitative Methods I</div>
-							<div class="publication-meta">PO7001 · PhD Seminar</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">
-								<a href="https://www.dropbox.com/sh/rd0mfeqghnh8yya/AAAShmBIYGjOTxRGjGZesvgha?dl=0" target="_blank">Quantitative Methods II</a>
-							</div>
-							<div class="publication-meta">PO7005 · PhD Seminar</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">Contemporary International Relations</div>
-							<div class="publication-meta">PO4700 · Undergraduate Lecture</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">Contemporary Global Politics</div>
-							<div class="publication-meta">PO6000 · Consortium for Advanced Studies Abroad (CASA)</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">International Negotiations</div>
-							<div class="publication-meta">PO8030 · M.Sc. Seminar</div>
-						</div>
-					</details>
-					<details>
-						<summary><span class="subhead">ETH Zurich</span> <span class="count">1 course</span></summary>
-						<div class="publication-item">
-							<div class="publication-title">Modeling Social Processes</div>
-							<div class="publication-meta">860-0022-00L · Undergraduate Lecture</div>
-						</div>
-					</details>
-					<details>
-						<summary><span class="subhead">University of Rochester</span> <span class="count">4 courses</span></summary>
-						<div class="publication-item">
-							<div class="publication-title">Domestic Politics and International Relations</div>
-							<div class="publication-meta">IR 224 · Undergraduate Lecture</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">Peace and War</div>
-							<div class="publication-meta">IR 227 · Undergraduate Lecture</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">Preventive Wars</div>
-							<div class="publication-meta">IR 222 · Undergraduate Lecture</div>
-						</div>
-							<div class="publication-item">
-							<div class="publication-title">International Negotiations</div>
-							<div class="publication-meta">IR 225 · Undergraduate Lecture</div>
-						</div>
-					</details>
-			</section>
-		</main>
-	</div>
+		<h3>Methods and complex systems</h3>
+		<ul>
+			<li><a href="https://doi.org/10.24251/hicss.2026.192">Structured Pixels: Satellite Imagery as the Cause in Causal Effect Estimation</a><br>
+			<span class="meta">C Lu, T Chadefaux. <i>Proceedings of the 59th Hawaii International Conference on System Sciences (HICSS)</i>, 2026. <a href="https://hdl.handle.net/10125/111587">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1017/pan.2024.14">Dynamic Synthetic Controls: Accounting for Varying Speeds in Comparative Case Studies</a><br>
+			<span class="meta">J Cao, T Chadefaux. <i>Political Analysis</i>, 2025. <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4ADE012CC7688FC793D5F00C4AC94AD8/S1047198724000147a.pdf/div-class-title-dynamic-synthetic-controls-accounting-for-varying-speeds-in-comparative-case-studies-div.pdf">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1007/s10955-014-1024-9">Saving human lives: What complexity science and information systems can contribute</a><br>
+			<span class="meta">D Helbing, D Brockmann, T Chadefaux, K Donnay, U Blanke, O Woolley-Meza, M Moussaid, A Johansson, J Krause, S Schutte, M Perc. <i>Journal of Statistical Physics</i>, 2015. <a href="https://link.springer.com/content/pdf/10.1007/s10955-014-1024-9.pdf">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1371/journal.pone.0030902">The rationality of prejudices</a><br>
+			<span class="meta">T Chadefaux, D Helbing. <i>PLoS ONE</i>, 2012. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3281029/">pdf</a></span></li>
+			<li><a href="https://doi.org/10.1371/journal.pone.0013471">How wealth accumulation can promote cooperation</a><br>
+			<span class="meta">T Chadefaux, D Helbing. <i>PLoS ONE</i>, 2010. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2965078/">pdf</a></span></li>
+		</ul>
+	</section>
 
 	<script>
 		(function () {
@@ -598,25 +178,6 @@
 			var addr = ['thomas.chadefaux', 'tcd.ie'].join('@');
 			a.href = 'mailto:' + addr;
 			a.title = addr;
-		})();
-	</script>
-	<script>
-		// Highlight the sidebar menu item for the section currently on screen.
-		(function () {
-			var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
-			var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-			function update() {
-				var y = window.scrollY + window.innerHeight * 0.3;
-				var current = sections[0];
-				sections.forEach(function (s) { if (s.offsetTop <= y) current = s; });
-				if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = sections[sections.length - 1];
-				links.forEach(function (a) {
-					a.setAttribute('data-active', a.getAttribute('href') === '#' + current.id ? 'true' : 'false');
-				});
-			}
-			window.addEventListener('scroll', update, { passive: true });
-			window.addEventListener('resize', update);
-			update();
 		})();
 	</script>
 </body>
