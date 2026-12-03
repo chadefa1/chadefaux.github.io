@@ -30,19 +30,32 @@
 	}
 	</script>
 
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+
 	<style>
-		* {
-			margin: 0;
-			padding: 0;
-			box-sizing: border-box;
+		:root {
+			--text: #1f1f1f;
+			--muted: #6b6b6b;
+			--faint: #a3a3a3;
+			--rule: #e7e5e4;
+			--accent: #1e3a8a;
+			--bg: #ffffff;
+			--serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+			--sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 		}
 
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+
+		html { scroll-behavior: smooth; }
+
 		body {
-			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
-			font-size: 0.875rem;
-			line-height: 1.5;
-			color: #262626;
-			background: #fff;
+			font-family: var(--sans);
+			font-size: 1rem;
+			line-height: 1.6;
+			color: var(--text);
+			background: var(--bg);
 			-webkit-font-smoothing: antialiased;
 			-moz-osx-font-smoothing: grayscale;
 		}
@@ -50,285 +63,336 @@
 		.container {
 			display: flex;
 			flex-direction: column;
-			padding: 1rem 1rem 3rem;
-			max-width: 1400px;
+			max-width: 1100px;
 			margin: 0 auto;
+			padding: 1.5rem 1rem 4rem;
 		}
 
+		/* Navigation */
 		nav {
 			margin-bottom: 2rem;
 			padding-bottom: 1rem;
-			border-bottom: 1px solid #e5e5e5;
+			border-bottom: 1px solid var(--rule);
 		}
 
 		nav menu {
 			list-style: none;
 			display: flex;
 			flex-wrap: wrap;
-			justify-content: flex-end;
-			gap: 1rem;
-			font-size: 1rem;
-			line-height: 1.25;
+			gap: 0.5rem 1.25rem;
+			font-size: 0.95rem;
 		}
 
 		nav a {
-			color: #a3a3a3;
+			color: var(--faint);
 			text-decoration: none;
 			transition: color 0.2s;
 		}
 
 		nav a:hover,
 		nav a[data-active="true"] {
-			color: #171717;
+			color: var(--accent);
 		}
 
-		main {
-			position: relative;
-			width: 100%;
-			min-width: 0;
-			text-align: justify;
-			hyphens: auto;
-		}
+		main { width: 100%; min-width: 0; }
 
-		article {
-			position: relative;
+		/* Typography */
+		h1, h2, .subhead {
+			font-family: var(--serif);
+			color: var(--text);
 		}
 
 		h1 {
-			margin-bottom: 2rem;
-			text-align: left;
-			font-weight: 500;
-			color: #171717;
+			font-size: 2.25rem;
+			font-weight: 600;
+			line-height: 1.15;
 		}
 
-		.space-y-4 > * + * {
-			margin-top: 1rem;
+		h2 {
+			font-size: 1.6rem;
+			font-weight: 600;
+			margin-bottom: 1.25rem;
 		}
 
-		p {
-			margin-bottom: 1rem;
+		.subhead {
+			display: block;
+			font-size: 0.8rem;
+			font-family: var(--sans);
+			font-weight: 600;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--accent);
+			margin: 2rem 0 1rem;
 		}
+
+		p { margin-bottom: 1rem; }
 
 		a {
+			color: var(--accent);
 			text-decoration: underline;
-			color: #262626;
-			transition: color 0.2s;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 2px;
 		}
 
-		a:hover {
-			color: #000;
+		a:hover { color: var(--text); }
+
+		section { scroll-margin-top: 1.5rem; }
+
+		section + section {
+			margin-top: 3rem;
+			padding-top: 2.5rem;
+			border-top: 1px solid var(--rule);
 		}
 
-		hr {
-			margin: 1.5rem 0;
-			border: 0;
-			border-top: 1px solid #e5e5e5;
+		/* Header */
+		.intro {
+			display: flex;
+			gap: 1.25rem;
+			align-items: center;
+			margin-bottom: 1.75rem;
 		}
 
-		.links {
+		.intro img {
+			width: 96px;
+			height: 96px;
+			border-radius: 50%;
+			object-fit: cover;
+			object-position: center top;
+			flex-shrink: 0;
+		}
+
+		.role {
+			color: var(--muted);
+			margin-top: 0.35rem;
+			font-size: 0.95rem;
+		}
+
+		.profile-links {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 1rem;
-			font-size: 0.75rem;
+			gap: 0.25rem 1rem;
+			margin-top: 0.6rem;
+			font-size: 0.9rem;
 		}
 
-		.publication-list {
-			margin-top: 2rem;
-		}
-
+		/* Entries (publications, projects, courses) */
 		.publication-item {
-			margin-bottom: 1.5rem;
+			margin-bottom: 1.25rem;
+			padding-left: 1.25rem;
 		}
 
 		.publication-title {
 			font-weight: 500;
-			margin-bottom: 0.25rem;
+			line-height: 1.45;
+		}
+
+		.publication-title a {
+			color: var(--text);
+			text-decoration: none;
+		}
+
+		.publication-title a:hover {
+			color: var(--accent);
+			text-decoration: underline;
 		}
 
 		.publication-meta {
-			color: #737373;
-			font-size: 0.75rem;
+			color: var(--muted);
+			font-size: 0.85rem;
+			margin-top: 0.15rem;
 		}
 
-		ul {
-			list-style-type: disc;
-		}
+		.publication-meta strong { color: var(--text); font-weight: 600; }
 
-		ul li {
-			margin-bottom: 0.25rem;
-		}
-
-		.sidebar {
-			display: none;
-		}
-
-		.sidebar img {
-			width: 100%;
-			max-width: 250px;
-			height: auto;
-			border-radius: 4px;
-			display: block;
-		}
-
-		.content-wrapper {
-			display: flex;
-			gap: 3rem;
-			width: 100%;
-		}
-
-		.pub-year {
-			font-weight: 500;
-			font-size: 1rem;
-			color: #525252;
-			margin: 2rem 0 1rem;
-		}
-
-		.publication-meta strong {
-			color: #404040;
-			font-weight: 600;
-		}
-
-		.publication-meta a {
-			color: #737373;
-		}
-
-		#about p,
-		#projects .publication-item,
-		#publications .publication-item,
-		#teaching .publication-item {
-			padding-left: 1.25rem;
-		}
+		.publication-meta a { color: var(--muted); }
+		.publication-meta a:hover { color: var(--accent); }
 
 		.publication-note {
-			color: #737373;
-			font-size: 0.75rem;
+			color: var(--muted);
+			font-size: 0.85rem;
 			font-style: italic;
-			margin-top: 0.125rem;
 		}
 
-		h2 {
-			scroll-margin-top: 2rem;
+		.publication-item p {
+			margin-top: 0.5rem;
+			margin-bottom: 0;
 		}
 
-		[id] {
-			scroll-margin-top: 2rem;
+		#about p { padding-left: 1.25rem; }
+
+		.selected {
+			background: #f7f7f5;
+			border-radius: 6px;
+			padding: 1.25rem 1.25rem 0.25rem 0;
+			margin-top: 0.5rem;
 		}
+
+		.selected .subhead { margin-top: 0; padding-left: 1.25rem; }
+
+		/* Collapsible teaching */
+		details { margin-bottom: 0.5rem; }
+
+		summary {
+			cursor: pointer;
+			list-style: none;
+			display: flex;
+			align-items: baseline;
+			gap: 0.75rem;
+			padding: 0.25rem 0;
+		}
+
+		summary::-webkit-details-marker { display: none; }
+
+		summary .subhead { margin: 0.75rem 0; }
+
+		summary .subhead::before {
+			content: "▸";
+			display: inline-block;
+			width: 1rem;
+			transition: transform 0.2s;
+		}
+
+		details[open] > summary .subhead::before { transform: rotate(90deg); }
+
+		summary .count { color: var(--faint); font-size: 0.8rem; }
+
+		details > .publication-item:last-child { margin-bottom: 1.5rem; }
 
 		/* Tablet and up */
 		@media (min-width: 640px) {
-			.container {
-				padding: 3rem;
-				padding-bottom: 3rem;
-			}
-
-			main {
-				max-width: 42rem;
-				padding-left: 2rem;
-			}
-
-			nav menu {
-				margin-right: 2rem;
-			}
+			.container { padding: 3rem 2rem 5rem; }
+			.intro img { width: 128px; height: 128px; }
+			h1 { font-size: 2.6rem; }
 		}
 
-		/* Desktop */
-		@media (min-width: 768px) {
+		/* Desktop: sticky side menu */
+		@media (min-width: 900px) {
 			.container {
 				flex-direction: row;
-				padding: 6rem;
-				padding-bottom: 6rem;
+				padding: 5rem 3rem 6rem;
 			}
 
 			nav {
-				margin-bottom: 0;
-				margin-right: 3rem;
-				border-bottom: none;
-				padding-bottom: 0;
 				flex-shrink: 0;
+				width: 9rem;
+				margin: 0 3rem 0 0;
+				padding: 0;
+				border: none;
 			}
 
 			nav menu {
 				position: sticky;
-				top: 6rem;
+				top: 5rem;
 				flex-direction: column;
-				justify-content: flex-start;
-				gap: 0.25rem;
+				gap: 0.35rem;
 				text-align: right;
 			}
 
 			main {
+				max-width: 44rem;
 				padding-left: 3rem;
-				flex: 1;
-			}
-
-			main::before {
-				content: '';
-				position: absolute;
-				top: 0;
-				left: 0;
-				height: 100%;
-				border-left: 1px solid #e5e5e5;
-			}
-
-			.sidebar {
-				display: block;
-				flex-shrink: 0;
-				width: 250px;
-				margin-left: 5rem;
+				border-left: 1px solid var(--rule);
 			}
 		}
+		:root { --serif: var(--sans); --accent: #171717; }
+		a { color: #262626; }
+		.subhead { font-size: 1.05rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #525252; }
+		h1, h2 { font-weight: 500; }
+		nav a { font-style: italic; }
 	</style>
 </head>
 <body>
 	<div class="container">
 		<nav>
 			<menu>
-				<li><a href="#about" data-active="true"><em>about</em></a></li>
-				<li><a href="#projects" data-active="false"><em>projects</em></a></li>
-				<li><a href="#publications" data-active="false"><em>publications</em></a></li>
-				<li><a href="#teaching" data-active="false"><em>teaching</em></a></li>
-				<li><a href="cv.pdf" data-active="false" target="_blank"><em>cv</em></a></li>
+				<li><a href="#about" data-active="true">about</a></li>
+				<li><a href="#projects" data-active="false">projects</a></li>
+				<li><a href="#publications" data-active="false">publications</a></li>
+				<li><a href="#teaching" data-active="false">teaching</a></li>
+				<li><a href="cv.pdf" data-active="false" target="_blank">cv</a></li>
 			</menu>
 		</nav>
 
 		<main>
-			<article>
-				<div id="about" class="space-y-4">
-					<h1>Thomas Chadefaux</h1>
-					<p>I am a Professor in Political Science at Trinity College Dublin. My research focuses on the causes of interstate conflict and on their prediction.</p>
-					<p>I rely on large amounts of fine-grained spatial and temporal data (e.g., newspapers, satellite images, financial markets) to reveal early warning signals for war. My work combines methodological innovation with novel data sources to understand patterns of conflict emergence and escalation.</p>
+			<section id="about">
+				<div class="intro">
+					<img src="chadefaux.jpg" alt="Thomas Chadefaux" />
+					<div>
+						<h1>Thomas Chadefaux</h1>
+						<div class="role">Professor in Political Science, Trinity College Dublin</div>
+						<div class="profile-links">
+							<a href="#" id="email-link">Email</a>
+							<a href="cv.pdf" target="_blank">CV</a>
+							<a href="https://scholar.google.com/citations?user=vlopKRsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+							<a href="https://orcid.org/0000-0002-8456-8124" target="_blank" rel="noopener">ORCID</a>
+							<a href="https://www.tcd.ie/research/profiles/?profile=chadefat" target="_blank" rel="noopener">Trinity profile</a>
+							<a href="https://github.com/chadefa1" target="_blank" rel="noopener">GitHub</a>
+						</div>
+					</div>
 				</div>
 
-				<hr />
+								<p>I am a Professor in Political Science at Trinity College Dublin. My research focuses on the causes of interstate conflict and on their prediction.</p>
+				<p>I rely on large amounts of fine-grained spatial and temporal data (e.g., newspapers, satellite images, financial markets) to reveal early warning signals for war. My work combines methodological innovation with novel data sources to understand patterns of conflict emergence and escalation.</p>
 
-				<div id="projects" class="space-y-4">
-					<h2 style="font-weight: 500;">Projects</h2>
+				<div class="selected">
+					<span class="subhead">Selected publications</span>
+					<div class="publication-item">
+						<div class="publication-title">
+							<a href="https://doi.org/10.1177/00223433251330790" target="_blank" rel="noopener">Accounting for variability in conflict dynamics: A pattern-based predictive model</a>
+						</div>
+						<div class="publication-meta">2025 · Journal of Peace Research, Vol. 62(6), pp. 2052–2069 · T Schincariol, H Frank, <strong>T Chadefaux</strong> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12598075/pdf/" target="_blank" rel="noopener">PDF</a></div>
+					</div>
+					<div class="publication-item">
+						<div class="publication-title">
+							<a href="https://doi.org/10.1017/pan.2024.14" target="_blank" rel="noopener">Dynamic Synthetic Controls: Accounting for Varying Speeds in Comparative Case Studies</a>
+						</div>
+						<div class="publication-meta">2025 · Political Analysis, Vol. 33(1), pp. 18–31 · J Cao, <strong>T Chadefaux</strong> · <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4ADE012CC7688FC793D5F00C4AC94AD8/S1047198724000147a.pdf/div-class-title-dynamic-synthetic-controls-accounting-for-varying-speeds-in-comparative-case-studies-div.pdf" target="_blank" rel="noopener">PDF</a></div>
+					</div>
+					<div class="publication-item">
+						<div class="publication-title">
+							<a href="https://doi.org/10.1093/isq/sqac056" target="_blank" rel="noopener">Public and Private Information in International Crises: Diplomatic Correspondence and Conflict Anticipation</a>
+						</div>
+						<div class="publication-meta">2022 · International Studies Quarterly, Vol. 66(4) · C Boussalis, <strong>T Chadefaux</strong>, A Salvi, S Decadri · <a href="http://hdl.handle.net/2262/101493" target="_blank" rel="noopener">Accepted version</a></div>
+					</div>
+					<div class="publication-item">
+						<div class="publication-title">
+							<a href="https://doi.org/10.1017/S0007123418000261" target="_blank" rel="noopener">What the enemy knows: Common knowledge and the rationality of war</a>
+						</div>
+						<div class="publication-meta">2020 · British Journal of Political Science, Vol. 50(4), pp. 1593–1607 · <strong>T Chadefaux</strong> · <a href="https://doi.org/10.2139/ssrn.2669555" target="_blank" rel="noopener">Preprint</a></div>
+					</div>
+					<div class="publication-item">
+						<div class="publication-title">
+							<a href="https://doi.org/10.1177/0022343313507302" target="_blank" rel="noopener">Early warning signals for war in the news</a>
+						</div>
+						<div class="publication-meta">2014 · Journal of Peace Research, Vol. 51(1), pp. 5–18 · <strong>T Chadefaux</strong> · <a href="https://doi.org/10.2139/ssrn.2197324" target="_blank" rel="noopener">Preprint</a></div>
+						<div class="publication-note">Featured in The New York Times · Best visualization award 2014, Journal of Peace Research · Best paper award, Internet, Politics, Policy Conference, Oxford, 2012</div>
+					</div>
+				</div>
+			</section>
 
+			<section id="projects">
+				<h2>Projects</h2>
 					<div id="forecastlab" class="publication-item">
 						<div class="publication-title"><a href="https://forecastlab.org" target="_blank" rel="noopener">Forecast Lab</a></div>
 						<div class="publication-meta">Director</div>
 						<p style="margin-top: 0.5rem;">The Forecast Lab focuses on geopolitical risk forecasting and conflict prediction, combining transparent methods, rich data, and clear communication to support early warning and decision-making. It publishes monthly conflict risk forecasts for over 180 countries and 259,000 sub-national areas, six months ahead, using machine learning and pattern recognition to predict fatalities at national and sub-national levels. All forecasts, datasets, and methodology are publicly available at <a href="https://forecastlab.org" target="_blank" rel="noopener">forecastlab.org</a>.</p>
 					</div>
-
 					<div class="publication-item">
 						<div class="publication-title">PaCE: Patterns of Conflict Escalation</div>
 						<div class="publication-meta">European Research Council Consolidator Grant (101002240) · 2022–2026 · PI</div>
 						<p style="margin-top: 0.5rem;">PaCE asks whether conflicts follow recurring temporal patterns, and whether those patterns can be used to anticipate escalation. The project develops shape-based and pattern-recognition methods for forecasting fatalities, protest and migration, and powers the monthly forecasts published by the <a href="#forecastlab">Forecast Lab</a>.</p>
 					</div>
-
 					<div class="publication-item">
 						<div class="publication-title">AICAP: Artificial Intelligence for Conflict Analysis and Prediction</div>
 						<div class="publication-meta">Proof of concept · PI</div>
 						<p style="margin-top: 0.5rem;">AICAP turns PaCE's forecasting research into practical decision-support tools: an interpretable conflict-prediction prototype, a dashboard and API, and validation with the organisations that would use them.</p>
 					</div>
-				</div>
+			</section>
 
-				<hr />
+			<section id="publications">
+				<h2>Publications</h2>
 
-				<div id="publications" class="publication-list">
-					<h2 style="margin-bottom: 1.5rem; font-weight: 500;">Publications</h2>
-
-					<h3 class="pub-year">Conflict forecasting and early warning</h3>
+					<h3 class="subhead">Conflict forecasting and early warning</h3>
 					<div class="publication-item">
 						<div class="publication-title">
 							<a href="https://doi.org/10.1080/03050629.2026.2759298" target="_blank" rel="noopener">The Dynamics of Dissent: Patterns in Protest Cycles</a>
@@ -409,7 +473,7 @@
 						<div class="publication-note">Featured in The New York Times · Best visualization award 2014, Journal of Peace Research · Best paper award, Internet, Politics, Policy Conference, Oxford, 2012</div>
 					</div>
 
-					<h3 class="pub-year">Bargaining, information and war</h3>
+					<h3 class="subhead">Bargaining, information and war</h3>
 					<div class="publication-item">
 						<div class="publication-title">
 							<a href="https://doi.org/10.1017/S0007123418000261" target="_blank" rel="noopener">What the enemy knows: Common knowledge and the rationality of war</a>
@@ -423,7 +487,7 @@
 						<div class="publication-meta">2011 · International Theory, Vol. 3(2), pp. 228–253 · <strong>T Chadefaux</strong> · <a href="http://hdl.handle.net/20.500.11850/41138" target="_blank" rel="noopener">Free full text</a></div>
 					</div>
 
-					<h3 class="pub-year">Political violence, protest and migration</h3>
+					<h3 class="subhead">Political violence, protest and migration</h3>
 					<div class="publication-item">
 						<div class="publication-title">
 							<a href="https://www.nature.com/articles/s41598-025-11812-2" target="_blank" rel="noopener">Using machine learning to forecast conflict events for use in forced migration models</a>
@@ -455,7 +519,7 @@
 						<div class="publication-meta">2017 · Journal of Information Technology &amp; Politics, Vol. 14(2), pp. 132–153 · V Spaiser, <strong>T Chadefaux</strong>, K Donnay, F Russmann, D Helbing · <a href="https://www.tandfonline.com/doi/pdf/10.1080/19331681.2017.1308288" target="_blank" rel="noopener">PDF</a></div>
 					</div>
 
-					<h3 class="pub-year">Methods and complex systems</h3>
+					<h3 class="subhead">Methods and complex systems</h3>
 					<div class="publication-item">
 						<div class="publication-title">
 							<a href="https://doi.org/10.24251/hicss.2026.192" target="_blank" rel="noopener">Structured Pixels: Satellite Imagery as the Cause in Causal Effect Estimation</a>
@@ -486,112 +550,81 @@
 						</div>
 						<div class="publication-meta">2010 · PLoS ONE, Vol. 5(10), e13471 · <strong>T Chadefaux</strong>, D Helbing · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2965078/" target="_blank" rel="noopener">Free full text</a></div>
 					</div>
-				</div>
+			</section>
 
-				<hr />
-
-				<div id="teaching" class="space-y-4">
-					<h2 style="font-weight: 500;">Teaching</h2>
-
-					<h3 style="font-weight: 500; font-size: 1.125rem; margin-top: 1.5rem; margin-bottom: 1rem;">Trinity College Dublin</h3>
-
-					<div class="publication-item">
-						<div class="publication-title">Social Forecasting</div>
-						<div class="publication-meta">POP77014 · PG Diploma seminar</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">International Conflict</div>
-						<div class="publication-meta">PO8051 · M.Sc. seminar</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">Research Methods for Political Science A</div>
-						<div class="publication-meta">POU33011 · Undergraduate Lecture</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">Capstone: Forecasting Conflict</div>
-						<div class="publication-meta">POU4400 · Undergraduate Seminar</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">Quantitative Methods I</div>
-						<div class="publication-meta">PO7001 · PhD Seminar</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">
-							<a href="https://www.dropbox.com/sh/rd0mfeqghnh8yya/AAAShmBIYGjOTxRGjGZesvgha?dl=0" target="_blank">Quantitative Methods II</a>
+			<section id="teaching">
+				<h2>Teaching</h2>
+					<details open>
+						<summary><span class="subhead">Trinity College Dublin</span> <span class="count">9 courses</span></summary>
+						<div class="publication-item">
+							<div class="publication-title">Social Forecasting</div>
+							<div class="publication-meta">POP77014 · PG Diploma seminar</div>
 						</div>
-						<div class="publication-meta">PO7005 · PhD Seminar</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">Contemporary International Relations</div>
-						<div class="publication-meta">PO4700 · Undergraduate Lecture</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">Contemporary Global Politics</div>
-						<div class="publication-meta">PO6000 · Consortium for Advanced Studies Abroad (CASA)</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">International Negotiations</div>
-						<div class="publication-meta">PO8030 · M.Sc. Seminar</div>
-					</div>
-
-					<h3 style="font-weight: 500; font-size: 1.125rem; margin-top: 2rem; margin-bottom: 1rem;">ETH Zurich</h3>
-
-					<div class="publication-item">
-						<div class="publication-title">Modeling Social Processes</div>
-						<div class="publication-meta">860-0022-00L · Undergraduate Lecture</div>
-					</div>
-
-					<h3 style="font-weight: 500; font-size: 1.125rem; margin-top: 2rem; margin-bottom: 1rem;">University of Rochester</h3>
-
-					<div class="publication-item">
-						<div class="publication-title">Domestic Politics and International Relations</div>
-						<div class="publication-meta">IR 224 · Undergraduate Lecture</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">Peace and War</div>
-						<div class="publication-meta">IR 227 · Undergraduate Lecture</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">Preventive Wars</div>
-						<div class="publication-meta">IR 222 · Undergraduate Lecture</div>
-					</div>
-
-					<div class="publication-item">
-						<div class="publication-title">International Negotiations</div>
-						<div class="publication-meta">IR 225 · Undergraduate Lecture</div>
-					</div>
-				</div>
-
-				<hr />
-
-				<div class="links">
-					<a href="#" id="email-link">Email</a>
-					<a href="cv.pdf" target="_blank">CV</a>
-					<a href="https://scholar.google.com/citations?user=vlopKRsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-					<a href="https://orcid.org/0000-0002-8456-8124" target="_blank" rel="noopener">ORCID</a>
-					<a href="https://www.tcd.ie/research/profiles/?profile=chadefat" target="_blank" rel="noopener">Trinity profile</a>
-					<a href="https://github.com/chadefa1" target="_blank" rel="noopener">GitHub</a>
-					<a href="https://forecastlab.org" target="_blank" rel="noopener">Forecast Lab</a>
-				</div>
-			</article>
+							<div class="publication-item">
+							<div class="publication-title">International Conflict</div>
+							<div class="publication-meta">PO8051 · M.Sc. seminar</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">Research Methods for Political Science A</div>
+							<div class="publication-meta">POU33011 · Undergraduate Lecture</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">Capstone: Forecasting Conflict</div>
+							<div class="publication-meta">POU4400 · Undergraduate Seminar</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">Quantitative Methods I</div>
+							<div class="publication-meta">PO7001 · PhD Seminar</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">
+								<a href="https://www.dropbox.com/sh/rd0mfeqghnh8yya/AAAShmBIYGjOTxRGjGZesvgha?dl=0" target="_blank">Quantitative Methods II</a>
+							</div>
+							<div class="publication-meta">PO7005 · PhD Seminar</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">Contemporary International Relations</div>
+							<div class="publication-meta">PO4700 · Undergraduate Lecture</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">Contemporary Global Politics</div>
+							<div class="publication-meta">PO6000 · Consortium for Advanced Studies Abroad (CASA)</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">International Negotiations</div>
+							<div class="publication-meta">PO8030 · M.Sc. Seminar</div>
+						</div>
+					</details>
+					<details>
+						<summary><span class="subhead">ETH Zurich</span> <span class="count">1 course</span></summary>
+						<div class="publication-item">
+							<div class="publication-title">Modeling Social Processes</div>
+							<div class="publication-meta">860-0022-00L · Undergraduate Lecture</div>
+						</div>
+					</details>
+					<details>
+						<summary><span class="subhead">University of Rochester</span> <span class="count">4 courses</span></summary>
+						<div class="publication-item">
+							<div class="publication-title">Domestic Politics and International Relations</div>
+							<div class="publication-meta">IR 224 · Undergraduate Lecture</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">Peace and War</div>
+							<div class="publication-meta">IR 227 · Undergraduate Lecture</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">Preventive Wars</div>
+							<div class="publication-meta">IR 222 · Undergraduate Lecture</div>
+						</div>
+							<div class="publication-item">
+							<div class="publication-title">International Negotiations</div>
+							<div class="publication-meta">IR 225 · Undergraduate Lecture</div>
+						</div>
+					</details>
+			</section>
 		</main>
-
-		<aside class="sidebar">
-			<div class="sticky-content">
-				<img src="chadefaux.jpg" alt="Thomas Chadefaux">
-			</div>
-		</aside>
 	</div>
+
 	<script>
 		(function () {
 			var a = document.getElementById('email-link');
