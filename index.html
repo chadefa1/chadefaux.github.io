@@ -55,7 +55,7 @@
 		h3 { font-size: 1rem; font-style: italic; font-weight: normal; margin: 1.5rem 0 0.5rem; }
 		p { margin: 0 0 1rem; }
 		.links { margin-top: 0.4rem; }
-		.links a { margin-right: 0.75rem; }
+		.links { color: var(--muted); }
 		.muted, .meta, .note { color: var(--muted); }
 		.meta, .note { font-size: 0.9em; }
 		.note { font-style: italic; }
@@ -74,16 +74,8 @@
 	<header>
 		<div>
 			<h1>Thomas Chadefaux</h1>
-			<div class="muted">Professor in Political Science, Trinity College Dublin</div>
-			<div class="links">
-				<a href="#" id="email-link">Email</a>
-				<a href="cv.pdf">CV</a>
-				<a href="teaching.html">Teaching</a>
-				<a href="https://scholar.google.com/citations?user=vlopKRsAAAAJ&amp;hl=en">Google Scholar</a>
-				<a href="https://orcid.org/0000-0002-8456-8124">ORCID</a>
-				<a href="https://www.tcd.ie/research/profiles/?profile=chadefat">Trinity profile</a>
-				<a href="https://github.com/chadefa1">GitHub</a>
-			</div>
+			<div class="muted">Professor in Political Science, <a href="https://www.tcd.ie/research/profiles/?profile=chadefat">Trinity College Dublin</a></div>
+			<div class="links"><a href="#" id="email-link">thomas.chadefaux [at] tcd.ie</a> · <a href="cv.pdf">CV</a> · <a href="https://scholar.google.com/citations?user=vlopKRsAAAAJ&amp;hl=en">Google Scholar</a> · <a href="teaching.html">Teaching</a></div>
 		</div>
 		<img src="chadefaux.jpg" alt="Thomas Chadefaux" />
 	</header>
@@ -177,7 +169,7 @@
 			if (!a) return;
 			var addr = ['thomas.chadefaux', 'tcd.ie'].join('@');
 			a.href = 'mailto:' + addr;
-			a.title = addr;
+			a.textContent = addr;
 		})();
 	</script>
 </body>
