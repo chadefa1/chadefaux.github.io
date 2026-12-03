@@ -628,5 +628,24 @@
 			a.title = addr;
 		})();
 	</script>
+	<script>
+		// Highlight the sidebar menu item for the section currently on screen.
+		(function () {
+			var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+			var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+			function update() {
+				var y = window.scrollY + window.innerHeight * 0.3;
+				var current = sections[0];
+				sections.forEach(function (s) { if (s.offsetTop <= y) current = s; });
+				if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = sections[sections.length - 1];
+				links.forEach(function (a) {
+					a.setAttribute('data-active', a.getAttribute('href') === '#' + current.id ? 'true' : 'false');
+				});
+			}
+			window.addEventListener('scroll', update, { passive: true });
+			window.addEventListener('resize', update);
+			update();
+		})();
+	</script>
 </body>
 </html>
