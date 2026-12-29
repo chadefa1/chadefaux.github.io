@@ -3,49 +3,71 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The Geography of Destruction in War – Thomas Chadefaux</title>
+<title>Measuring civilian harm from space – Thomas Chadefaux</title>
 <meta name="description" content="Research by Thomas Chadefaux on using satellite imagery to measure destruction in war and explain why it falls where it does." />
 <link rel="canonical" href="https://www.thomaschadefaux.com/civilian-harm/" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="The Geography of Destruction in War" />
+<meta property="og:title" content="Measuring civilian harm from space" />
 <meta property="og:description" content="Research by Thomas Chadefaux on using satellite imagery to measure destruction in war and explain why it falls where it does." />
 <meta property="og:url" content="https://www.thomaschadefaux.com/civilian-harm/" />
 <meta property="og:image" content="https://www.thomaschadefaux.com/civilian-harm/img/events.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
-:root { --text:#111; --muted:#555; --link:#1a0dab; --bg:#fff; }
-body { font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.55; color:var(--text); background:var(--bg); max-width:54rem; margin:0 auto; padding:3rem 1.25rem 5rem; }
-a { color:var(--link); }
-h1 { font-size:1.6rem; font-weight:normal; margin:1.5rem 0 .25rem; }
-h2 { font-size:1.15rem; margin:2.5rem 0 .75rem; }
-p { margin:0 0 1rem; max-width:42rem; }
-.muted,.meta { color:var(--muted); }
-.meta { font-size:.9em; }
-ul { list-style:none; padding:0; margin:0; }
-li { margin-bottom:.4rem; padding-left:1.25em; text-indent:-1.25em; }
-figure { margin:1.5rem 0 2rem; }
-figure > img { display:block; width:100%; height:auto; }
-figcaption { font-size:.85em; color:var(--muted); margin-top:.5rem; }
-.cmp { position:relative; overflow:hidden; background:#ddd; min-height:300px; width:100%; }
+:root { --ink:#15191d; --muted:#5a6067; --paper:#fff; --dark:#0d1116; --pale:#eef0f1; --hot:#ff8a5c; }
+* { box-sizing:border-box; }
+body { margin:0; font:18px/1.6 Georgia,"Times New Roman",serif; color:var(--ink); background:var(--paper); }
+a { color:#1a0dab; }
+.dark a, .hero a { color:#fff; }
+:focus-visible { outline:3px solid var(--hot); outline-offset:3px; }
+.in { max-width:72rem; margin:0 auto; padding:0 1.5rem; }
+.hero { min-height:min(92vh,780px); display:flex; flex-direction:column; justify-content:space-between; color:#fff; background:linear-gradient(90deg,rgba(9,12,16,.78) 0%,rgba(9,12,16,.42) 55%,rgba(9,12,16,.05) 100%),url(img/hero.jpg) center 35%/cover #0d1116; }
+.hero .in { width:100%; }
+nav { padding:1.5rem 0; }
+nav a { text-decoration:none; } nav a:hover { text-decoration:underline; }
+h1 { font-weight:normal; font-size:clamp(2.5rem,6.4vw,4.9rem); line-height:1.06; letter-spacing:-.015em; margin:0 0 1.25rem; max-width:12ch; text-wrap:balance; }
+.lead { font-size:clamp(1.1rem,2vw,1.35rem); line-height:1.5; max-width:34rem; margin:0 0 2.25rem; }
+.credit { font-size:.8rem; margin:0 0 1.25rem; }
+h2 { font-weight:normal; font-size:clamp(1.6rem,3.2vw,2.35rem); line-height:1.2; margin:0 0 1rem; max-width:24ch; text-wrap:balance; }
+p { margin:0 0 1.1rem; max-width:38rem; }
+section { padding:5.5rem 0; }
+.dark { background:var(--dark); color:#e9ebed; }
+figure { margin:0; }
+figcaption { font-size:.85rem; line-height:1.5; color:var(--muted); margin-top:.75rem; max-width:46rem; }
+.dark figcaption { color:#a9b0b7; }
+.wide { margin-top:2.75rem; }
+.cmp { position:relative; overflow:hidden; --p:50%; background:#222; min-height:320px; width:100%; }
 .cmp img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .cmp .top { clip-path:inset(0 calc(100% - var(--p)) 0 0); }
-.bar { position:absolute; top:0; bottom:0; left:var(--p); width:2px; margin-left:-1px; background:#fff; pointer-events:none; }
-.bar::after { content:"\2039\2002\203A"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:40px; height:40px; border-radius:50%; background:#fff; color:#111; font:20px/36px Georgia,serif; text-align:center; white-space:nowrap; }
+.bar { position:absolute; top:0; bottom:0; left:var(--p); width:3px; margin-left:-1.5px; background:#fff; pointer-events:none; }
+.bar::after { content:"\2039\2002\203A"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:46px; height:46px; border-radius:50%; background:#fff; color:#15191d; font:22px/42px Georgia,serif; text-align:center; white-space:nowrap; }
 .cmp input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; }
-.cmp:has(input:focus-visible) { outline:2px solid var(--link); outline-offset:2px; }
-.tag { position:absolute; bottom:.7rem; background:#fff; color:#111; font-size:.8rem; line-height:1; padding:.45em .6em; pointer-events:none; }
-.l { left:.7rem; } .r { right:.7rem; }
-.small { max-width:30rem; }
-@media (max-width:480px) { body { font-size:16px; padding-top:1.5rem; } }
+.cmp:has(input:focus-visible) { outline:3px solid var(--hot); outline-offset:3px; }
+.tag { position:absolute; bottom:.9rem; background:rgba(9,12,16,.78); color:#fff; font-size:.85rem; line-height:1; padding:.5em .7em; pointer-events:none; }
+.l { left:.9rem; } .r { right:.9rem; }
+.map { display:block; width:100%; height:auto; min-height:300px; object-fit:cover; object-position:62% 50%; }
+.two { display:grid; grid-template-columns:1fr 1.1fr; gap:4rem; align-items:center; }
+.two img { display:block; width:100%; height:auto; }
+.pale { background:var(--pale); }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+.cols h2 { font-size:1.5rem; }
+footer { padding:2.5rem 0; font-size:.95rem; } footer p { margin:0; }
+@media (max-width:760px) { body { font-size:17px; } section { padding:3.75rem 0; } .two,.cols { grid-template-columns:1fr; gap:2.25rem; } }
 </style>
 </head>
 <body>
-<nav><a href="/">Thomas Chadefaux</a></nav>
+<header class="hero">
+	<div class="in"><nav><a href="/">Thomas Chadefaux</a></nav></div>
+	<div class="in">
+		<h1>Measuring civilian harm from space</h1>
+		<p class="lead">In war, some hospitals, schools and neighbourhoods are destroyed while similar places nearby are spared. I use satellite imagery to find out why.</p>
+		<p class="credit">Mariupol, 8 May 2022. Contains modified Copernicus Sentinel data 2022.</p>
+	</div>
+</header>
 <main>
-	<h1>The Geography of Destruction in War</h1>
-	<p class="muted">Measuring civilian harm from space</p>
-	<p>In war, some hospitals, schools and neighbourhoods are destroyed while similar places nearby are spared. I use satellite imagery to find out why.</p>
+<section><div class="in">
+	<h2>Destruction is visible from orbit</h2>
+	<p>Comparing images of the same place over time shows what was damaged and what was left standing, street by street.</p>
 	<figure class="wide">
 	<div class="cmp" style="aspect-ratio:1800/819;--p:35%">
 		<img src="img/mariupol-after.jpg" alt="The same neighbourhood in April 2022, with many roofless and collapsed buildings" width="1800" height="819" loading="lazy" />
@@ -55,12 +77,18 @@ figcaption { font-size:.85em; color:var(--muted); margin-top:.5rem; }
 	</div>
 	<figcaption><b>Mariupol, Ukraine.</b> The area around Maternity Hospital No. 3, bombed on 9 March 2022. Drag to compare. Imagery: Google Earth, Image © 2026 Airbus.</figcaption>
 </figure>
+</div></section>
 
-	<h2>What we know depends on who could get there</h2>
-	<p>Each point on this map is a reported event of organised violence. Reports rely heavily on what journalists, aid workers and investigators can reach or verify, so harm in remote or closed areas is easier to miss.</p>
-	<figure><img src="img/events.jpg" width="2200" height="801" loading="lazy" alt="World map of reported conflict events since 1989, densest in Colombia, the Sahel, the Great Lakes region, the Middle East, Ukraine, Afghanistan and South Asia" />
-	<figcaption>417,968 events, 1989–2025. Data: <a href="https://ucdp.uu.se/downloads/">UCDP Georeferenced Event Dataset</a>, version 26.1. Some are located only approximately.</figcaption></figure>
+<section class="dark">
+	<div class="in">
+		<h2>What we know depends on who could get there</h2>
+		<p>Each point on this map is a reported event of organised violence. Reports rely heavily on what journalists, aid workers and investigators can reach or verify, so harm in remote or closed areas is easier to miss.</p>
+	</div>
+	<figure class="wide"><img class="map" src="img/events.jpg" width="2200" height="801" loading="lazy" alt="World map of reported conflict events since 1989, densest in Colombia, the Sahel, the Great Lakes region, the Middle East, Ukraine, Afghanistan and South Asia" />
+	<div class="in"><figcaption>417,968 events, 1989–2025. Data: <a href="https://ucdp.uu.se/downloads/">UCDP Georeferenced Event Dataset</a>, version 26.1. Some are located only approximately.</figcaption></div></figure>
+</section>
 
+<section><div class="in">
 	<h2>Satellites also see places no observer can visit</h2>
 	<p>They record villages that were destroyed and, just as importantly, villages that were not. Without the places that were spared, we cannot tell whether a type of site was hit unusually often.</p>
 	<figure class="wide">
@@ -72,25 +100,31 @@ figcaption { font-size:.85em; color:var(--muted); margin-top:.5rem; }
 	</div>
 	<figcaption><b>Rakhine State, Myanmar.</b> A village before and after destruction. Drag to compare. Imagery: Google Earth, Image © 2026 Airbus.</figcaption>
 </figure>
+</div></section>
 
-	<h2>From seeing damage to explaining it</h2>
-	<p>Hospitals and schools tend to be in dense urban areas, which may be hit more often whatever they contain. A simple count of damaged hospitals cannot separate the two.</p>
-	<p>My work combines pre-war imagery with machine learning to compare places that looked alike before the fighting began. What remains can tell us about the role of military value, legal protection and location.</p>
-	<figure class="small"><img src="img/layers.jpg" width="1536" height="1024" loading="lazy" alt="Three stacked map layers: damaged city blocks above land use above infrastructure networks" />
+<section style="padding-top:0"><div class="in two">
+	<div>
+		<h2>From seeing damage to explaining it</h2>
+		<p>Hospitals and schools tend to be in dense urban areas, which may be hit more often whatever they contain. A simple count of damaged hospitals cannot separate the two.</p>
+		<p>My work combines pre-war imagery with machine learning to compare places that looked alike before the fighting began. What remains can tell us about the role of military value, legal protection and location.</p>
+	</div>
+	<figure><img src="img/layers.jpg" width="1536" height="1024" loading="lazy" alt="Three stacked map layers: damaged city blocks above land use above infrastructure networks" />
 	<figcaption>Illustration: damage is read against the geography beneath it.</figcaption></figure>
+</div></section>
 
-	<h2>Current work</h2>
-	<p>Current work focuses on Ukraine, combining satellite imagery with United Nations (UNOSAT) damage assessments to study damage to civilian buildings such as hospitals and schools.</p>
-
-	<h2>What imagery cannot show</h2>
-	<p>Satellite images show physical damage. They do not show casualties, who was responsible, or whether a strike was deliberate or unlawful. Those questions need evidence from the ground.</p>
-
-	<h2>Related publication</h2>
-	<ul><li><a href="https://doi.org/10.24251/hicss.2026.192">Structured Pixels: Satellite Imagery as the Cause in Causal Effect Estimation</a>. <span class="meta"><i>HICSS</i>, 2026. With C Lu.</span>&nbsp;<a href="https://hdl.handle.net/10125/111587">Repository version</a></li></ul>
-
-	<h2>Contact</h2>
-	<p>thomas.chadefaux [at] tcd.ie</p>
+<section class="pale"><div class="in cols">
+	<div>
+		<h2>Current work</h2>
+		<p>Current work focuses on Ukraine, combining satellite imagery with United Nations (UNOSAT) damage assessments to study damage to civilian buildings such as hospitals and schools.</p>
+		<p><a href="https://doi.org/10.24251/hicss.2026.192">Structured Pixels: Satellite Imagery as the Cause in Causal Effect Estimation</a>. <i>HICSS</i>, 2026. With C Lu. <a href="https://hdl.handle.net/10125/111587">Repository version</a></p>
+	</div>
+	<div>
+		<h2>What imagery cannot show</h2>
+		<p>Satellite images show physical damage. They do not show casualties, who was responsible, or whether a strike was deliberate or unlawful. Those questions need evidence from the ground.</p>
+	</div>
+</div></section>
 </main>
+<footer class="dark"><div class="in"><p>Thomas Chadefaux, Trinity College Dublin. thomas.chadefaux [at] tcd.ie</p></div></footer>
 <script>
 document.querySelectorAll('.cmp input').forEach(function (i) {
 	function set() { i.parentNode.style.setProperty('--p', i.value + '%'); }
