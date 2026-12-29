@@ -69,6 +69,17 @@
 		#teaching li { margin-bottom: 0.3rem; }
 		.updated { margin-top: 3rem; font-size: 0.85em; }
 		details ul { margin: 0.25rem 0 1rem 1.25rem; }
+		#about p:first-child { font-size: 1.3rem; line-height: 1.5; }
+		#about p + p { color: var(--muted); }
+		.strand { display: flow-root; margin: 1.25rem 0 2.25rem; }
+		.strand h3 { font-size: 1.25rem; font-style: normal; margin: 0 0 0.5rem; line-height: 1.3; }
+		.strand .pic { float: right; width: 240px; margin: 0.35rem 0 0 2.5rem; }
+		.strand img { display: block; width: 100%; height: auto; }
+		.strand p { margin-bottom: 0.6rem; }
+		#publications a, #other a { text-decoration: none; }
+		#publications a:hover, #other a:hover, #publications a:focus, #other a:focus { text-decoration: underline; }
+		#publications .meta ~ a { color: var(--muted); font-size: 0.85em; }
+		@media (max-width: 700px) { .strand .pic { float: none; display: block; width: auto; margin: 0 0 0.9rem; } }
 		@media (max-width: 480px) {
 			body { font-size: 16px; padding-top: 1.5rem; }
 			header img { width: 88px; height: 88px; }
@@ -90,19 +101,20 @@
 		<p>Previously at ETH Zurich and the University of Rochester. PhD, University of Michigan.</p>
 	</section>
 
-	<section id="forecast-lab">
-		<h2>Forecast Lab</h2>
-		<p>I direct Forecast Lab, where we turn research on conflict prediction into monthly forecasts for more than 180 countries and 259,000 sub-national areas. Our forecasts help researchers and decision-makers explore where conflict may emerge or escalate.</p>
-		<p><a href="https://forecastlab.org">Explore our monthly conflict forecasts</a></p>
-	</section>
-
-	<section id="projects">
-		<h2>Projects</h2>
-		<ul>
-			<li><a href="civilian-harm/">The Geography of Destruction in War</a>: What we know about war depends on who can reach it. This research uses satellite imagery and causal inference to study where destruction falls, which places are spared, and what existing records miss. Ongoing research, beginning with Ukraine.</li>
-			<li><a href="https://cordis.europa.eu/project/id/101002240">PaCE</a>: Patterns of Conflict Emergence. ERC Consolidator Grant, 2022–2026. PI.</li>
-			<li><a href="https://www.tcd.ie/news_events/articles/2026/chadefaux-erc-poc/">AICAP</a>: Artificial Intelligence for Conflict Analysis and Prediction. ERC Proof of Concept Grant. PI. Developing interpretable forecasts, interactive dashboards and automated reports to support early warning and conflict prevention.</li>
-		</ul>
+	<section id="research">
+		<h2>Research</h2>
+		<div class="strand" id="forecast-lab">
+			<a class="pic" href="https://forecastlab.org/forecasts/"><img src="img/forecast-map.jpg" alt="Forecast Lab map of predicted conflict fatalities by country" width="840" height="560" /></a>
+			<h3><a href="https://forecastlab.org">Forecasting conflict</a></h3>
+			<p>I direct Forecast Lab, where we turn research on conflict prediction into monthly forecasts for more than 180 countries. They help researchers and decision-makers see where conflict may emerge or escalate.</p>
+			<p class="meta">Related grants: <a href="https://cordis.europa.eu/project/id/101002240">PaCE</a> (ERC Consolidator Grant, 2022–2026) and <a href="https://www.tcd.ie/news_events/articles/2026/chadefaux-erc-poc/">AICAP</a> (ERC Proof of Concept Grant).</p>
+		</div>
+		<div class="strand" id="destruction">
+			<a class="pic" href="civilian-harm/"><img src="img/mariupol.jpg" alt="Satellite image of Mariupol and the Azovstal steelworks, May 2022" width="840" height="560" /></a>
+			<h3><a href="civilian-harm/">The Geography of Destruction in War</a></h3>
+			<p>What we know about war depends on who can reach it. This research uses satellite imagery and causal inference to study where destruction falls, which places are spared, and what existing records miss.</p>
+			<p class="meta">Ongoing research, beginning with Ukraine.</p>
+		</div>
 	</section>
 
 	<section id="publications">
@@ -172,7 +184,7 @@
 		</ul>
 	</section>
 
-	<p class="muted updated">Updated December 2026.</p>
+	<p class="muted updated">Updated December 2026. Images: Forecast Lab one-month-ahead forecast, December 2026, basemap © Esri, HERE, Garmin, © OpenStreetMap contributors; Mariupol, 8 May 2022, contains modified Copernicus Sentinel data 2022.</p>
 
 	<script>
 		(function () {
