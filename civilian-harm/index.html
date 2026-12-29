@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Geography of Destruction in War – Thomas Chadefaux</title>
+<meta name="description" content="Research by Thomas Chadefaux on using satellite imagery to measure destruction in war and explain why it falls where it does." />
+<link rel="canonical" href="https://www.thomaschadefaux.com/civilian-harm/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The Geography of Destruction in War" />
+<meta property="og:description" content="Research by Thomas Chadefaux on using satellite imagery to measure destruction in war and explain why it falls where it does." />
+<meta property="og:url" content="https://www.thomaschadefaux.com/civilian-harm/" />
+<meta property="og:image" content="https://www.thomaschadefaux.com/civilian-harm/img/events.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+:root { --text:#111; --muted:#555; --link:#1a0dab; --bg:#fff; }
+body { font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.55; color:var(--text); background:var(--bg); max-width:54rem; margin:0 auto; padding:3rem 1.25rem 5rem; }
+a { color:var(--link); }
+h1 { font-size:1.6rem; font-weight:normal; margin:1.5rem 0 .25rem; }
+h2 { font-size:1.15rem; margin:2.5rem 0 .75rem; }
+p { margin:0 0 1rem; max-width:42rem; }
+.muted,.meta { color:var(--muted); }
+.meta { font-size:.9em; }
+ul { list-style:none; padding:0; margin:0; }
+li { margin-bottom:.4rem; padding-left:1.25em; text-indent:-1.25em; }
+figure { margin:1.5rem 0 2rem; }
+figure > img { display:block; width:100%; height:auto; }
+figcaption { font-size:.85em; color:var(--muted); margin-top:.5rem; }
+.cmp { position:relative; overflow:hidden; background:#ddd; min-height:300px; width:100%; }
+.cmp img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.cmp .top { clip-path:inset(0 calc(100% - var(--p)) 0 0); }
+.bar { position:absolute; top:0; bottom:0; left:var(--p); width:2px; margin-left:-1px; background:#fff; pointer-events:none; }
+.bar::after { content:"\2039\2002\203A"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:40px; height:40px; border-radius:50%; background:#fff; color:#111; font:20px/36px Georgia,serif; text-align:center; white-space:nowrap; }
+.cmp input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; }
+.cmp:has(input:focus-visible) { outline:2px solid var(--link); outline-offset:2px; }
+.tag { position:absolute; bottom:.7rem; background:#fff; color:#111; font-size:.8rem; line-height:1; padding:.45em .6em; pointer-events:none; }
+.l { left:.7rem; } .r { right:.7rem; }
+.small { max-width:30rem; }
+@media (max-width:480px) { body { font-size:16px; padding-top:1.5rem; } }
+</style>
+</head>
+<body>
+<nav><a href="/">Thomas Chadefaux</a></nav>
+<main>
+	<h1>The Geography of Destruction in War</h1>
+	<p class="muted">Measuring civilian harm from space</p>
+	<p>In war, some hospitals, schools and neighbourhoods are destroyed while similar places nearby are spared. I use satellite imagery to find out why.</p>
+	<figure class="wide">
+	<div class="cmp" style="aspect-ratio:1800/819;--p:35%">
+		<img src="img/mariupol-after.jpg" alt="The same neighbourhood in April 2022, with many roofless and collapsed buildings" width="1800" height="819" loading="lazy" />
+		<img class="top" src="img/mariupol-before.jpg" alt="Satellite view of an intact Mariupol neighbourhood around a hospital complex" width="1800" height="819" loading="lazy" />
+		<span class="tag l">Before the war</span><span class="tag r">April 2022</span><span class="bar" aria-hidden="true"></span>
+		<input type="range" min="0" max="100" value="35" aria-label="Compare before and after: Mariupol, Ukraine" />
+	</div>
+	<figcaption><b>Mariupol, Ukraine.</b> The area around Maternity Hospital No. 3, bombed on 9 March 2022. Drag to compare. Imagery: Google Earth, Image © 2026 Airbus.</figcaption>
+</figure>
+
+	<h2>What we know depends on who could get there</h2>
+	<p>Each point on this map is a reported event of organised violence. Reports rely heavily on what journalists, aid workers and investigators can reach or verify, so harm in remote or closed areas is easier to miss.</p>
+	<figure><img src="img/events.jpg" width="2200" height="801" loading="lazy" alt="World map of reported conflict events since 1989, densest in Colombia, the Sahel, the Great Lakes region, the Middle East, Ukraine, Afghanistan and South Asia" />
+	<figcaption>417,968 events, 1989–2025. Data: <a href="https://ucdp.uu.se/downloads/">UCDP Georeferenced Event Dataset</a>, version 26.1. Some are located only approximately.</figcaption></figure>
+
+	<h2>Satellites also see places no observer can visit</h2>
+	<p>They record villages that were destroyed and, just as importantly, villages that were not. Without the places that were spared, we cannot tell whether a type of site was hit unusually often.</p>
+	<figure class="wide">
+	<div class="cmp" style="aspect-ratio:1800/815;--p:14%">
+		<img src="img/rakhine-after.jpg" alt="The same village with most houses in its western part gone" width="1800" height="815" loading="lazy" />
+		<img class="top" src="img/rakhine-before.jpg" alt="Satellite view of a village under dense tree cover" width="1800" height="815" loading="lazy" />
+		<span class="tag l">Before</span><span class="tag r">After</span><span class="bar" aria-hidden="true"></span>
+		<input type="range" min="0" max="100" value="14" aria-label="Compare before and after: Rakhine State, Myanmar" />
+	</div>
+	<figcaption><b>Rakhine State, Myanmar.</b> A village before and after destruction. Drag to compare. Imagery: Google Earth, Image © 2026 Airbus.</figcaption>
+</figure>
+
+	<h2>From seeing damage to explaining it</h2>
+	<p>Hospitals and schools tend to be in dense urban areas, which may be hit more often whatever they contain. A simple count of damaged hospitals cannot separate the two.</p>
+	<p>My work combines pre-war imagery with machine learning to compare places that looked alike before the fighting began. What remains can tell us about the role of military value, legal protection and location.</p>
+	<figure class="small"><img src="img/layers.jpg" width="1536" height="1024" loading="lazy" alt="Three stacked map layers: damaged city blocks above land use above infrastructure networks" />
+	<figcaption>Illustration: damage is read against the geography beneath it.</figcaption></figure>
+
+	<h2>Current work</h2>
+	<p>Current work focuses on Ukraine, combining satellite imagery with United Nations (UNOSAT) damage assessments to study damage to civilian buildings such as hospitals and schools.</p>
+
+	<h2>What imagery cannot show</h2>
+	<p>Satellite images show physical damage. They do not show casualties, who was responsible, or whether a strike was deliberate or unlawful. Those questions need evidence from the ground.</p>
+
+	<h2>Related publication</h2>
+	<ul><li><a href="https://doi.org/10.24251/hicss.2026.192">Structured Pixels: Satellite Imagery as the Cause in Causal Effect Estimation</a>. <span class="meta"><i>HICSS</i>, 2026. With C Lu.</span>&nbsp;<a href="https://hdl.handle.net/10125/111587">Repository version</a></li></ul>
+
+	<h2>Contact</h2>
+	<p>thomas.chadefaux [at] tcd.ie</p>
+</main>
+<script>
+document.querySelectorAll('.cmp input').forEach(function (i) {
+	function set() { i.parentNode.style.setProperty('--p', i.value + '%'); }
+	i.addEventListener('input', set);
+	set();
+});
+</script>
+</body>
+</html>
