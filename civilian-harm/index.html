@@ -126,9 +126,16 @@ footer { padding:2.5rem 0; font-size:.95rem; } footer p { margin:0; }
 </main>
 <footer class="dark"><div class="in"><p>Thomas Chadefaux, Trinity College Dublin. thomas.chadefaux [at] tcd.ie</p></div></footer>
 <script>
-document.querySelectorAll('.cmp input').forEach(function (i) {
-	function set() { i.parentNode.style.setProperty('--p', i.value + '%'); }
+document.querySelectorAll('.cmp').forEach(function (c) {
+	var i = c.querySelector('input'), l = c.querySelector('.l'), r = c.querySelector('.r');
+	function set() {
+		c.style.setProperty('--p', i.value + '%');
+		var x = c.clientWidth * i.value / 100;
+		l.style.visibility = x < l.offsetLeft + l.offsetWidth ? 'hidden' : 'visible';
+		r.style.visibility = x > r.offsetLeft ? 'hidden' : 'visible';
+	}
 	i.addEventListener('input', set);
+	window.addEventListener('resize', set);
 	set();
 });
 </script>
